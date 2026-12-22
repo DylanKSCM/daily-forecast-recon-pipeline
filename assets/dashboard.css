@@ -1,5 +1,5 @@
 /* Neutral stylesheet for the Acc Ordering Daily Dashboard (portfolio copy).
-   Covers the class names post_refresh_analytics.dashboard_html() emits. */
+   Covers the class names transfers_and_dashboard.dashboard_html() emits. */
 :root{--bg:#f6f7f9;--card:#fff;--txt:#1b1f24;--txt2:#5b6470;--line:#e3e6ea;--acc:#2f6f4f;
       --k1:#2f6f4f;--k2:#b4532a;--k3:#6b6f76;--k4:#2d5f9a}
 [data-theme=dark]{--bg:#14171b;--card:#1d2127;--txt:#e8eaed;--txt2:#9aa3ad;--line:#2c323a}

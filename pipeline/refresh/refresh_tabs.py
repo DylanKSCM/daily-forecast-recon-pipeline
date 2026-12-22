@@ -261,7 +261,7 @@ SAVE_BACKOFF = (3, 5, 10, 20, 30, 45, 60, 90, 120, 150)
 # scheduled_run logs, so after the fact neither the rate nor the holder could be
 # seen: on 2026-10-30 House Brand failed all 11 attempts at 11:00, then Device
 # Tier 1 needed 8 at 15:00, and nothing recorded what was going on either time.
-SAVE_FAILURE_LOG = Path(__file__).resolve().parent / "logs" / "save_failures.log"
+SAVE_FAILURE_LOG = Path(__file__).resolve().parents[2] / "logs" / "save_failures.log"   # repo-root logs/
 
 
 def _file_holders(path: str) -> list:
@@ -311,7 +311,7 @@ def _workbook_disk_path(full_name: str) -> Path:
     from urllib.parse import unquote
     marker = "/Documents/"
     if full_name.lower().startswith("http") and marker in full_name:
-        synced_root = Path(__file__).resolve().parents[2]   # the synced library root in production
+        synced_root = Path(__file__).resolve().parents[4]   # the synced library root in production (two above the repo root)
         return synced_root.joinpath(*unquote(full_name.split(marker, 1)[1]).split("/"))
     return Path(full_name)
 
@@ -1932,7 +1932,7 @@ def refresh_portal_data(workbook_path: Path, portal_cfg: dict,
     """
     Refresh all configured portal data tabs in the given forecasting workbook.
 
-    Called by daily_recon_updater.process_report() after the template copy step.
+    Called by run_daily_refresh.process_report() after the template copy step.
     Uses Excel COM to open and write the workbook (required for .xlsb format).
 
     portal_cfg structure:

@@ -2,7 +2,7 @@
 
 > Sanitized copy of an internal handoff written when the pipeline first went live
 > (July 2026). Row counts, file paths and people are removed; the engineering
-> findings are kept because they still drive how `refresh_portal_tabs.py` works.
+> findings are kept because they still drive how `pipeline/refresh/refresh_tabs.py` works.
 
 **Status:** complete. All nine tabs across the three workbook families were
 production-ready and verified, including the Activations tab, which was the hard one.
@@ -17,8 +17,8 @@ production-ready and verified, including the Activations tab, which was the hard
 | Device               | In transit POs                | Clean  |
 | Device               | Activations (Last 30 days)  | Clean  |
 
-Main files: `daily_recon_updater.py` (orchestrator), `refresh_portal_tabs.py` (the portal
-refresh engine), `recon_config.json` (per-report config).
+Main files: `pipeline/run_daily_refresh.py` (orchestrator), `pipeline/refresh/refresh_tabs.py` (the portal
+refresh engine), `config/recon_config.json` (per-report config).
 
 ## How the Activations result was proven
 

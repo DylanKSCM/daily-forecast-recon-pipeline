@@ -3,8 +3,8 @@ Daily Recon File Updater
 House Brand Forecasting / Accessory Forecasting / Device Forecasting
 
 Usage:
-  python daily_recon_updater.py                  # run all enabled reports
-  python daily_recon_updater.py house_brand_forecasting device_forecasting
+  python pipeline/run_daily_refresh.py                  # run all enabled reports
+  python pipeline/run_daily_refresh.py house_brand_forecasting device_forecasting
 """
 
 import json
@@ -24,10 +24,12 @@ try:
 except ImportError:
     OPENPYXL_OK = False
 
-SCRIPT_DIR = Path(__file__).parent
-CONFIG_PATH = SCRIPT_DIR / "recon_config.json"
-LOG_DIR = SCRIPT_DIR / "logs"
-SUMMARY_DIR = SCRIPT_DIR / "summaries"
+REPO_ROOT = Path(__file__).resolve().parents[1]     # summaries/, logs/ and run state live at the repo root
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+CONFIG_PATH = REPO_ROOT / "config" / "recon_config.json"
+LOG_DIR = REPO_ROOT / "logs"
+SUMMARY_DIR = REPO_ROOT / "summaries"
 
 MONTH_FOLDER_TRIALS = [
     "%B %y",    # June 26       (Acc Forecasting standard)
@@ -435,7 +437,7 @@ def process_report(key: str, cfg: dict, base_dir: Path, today: date, log: list) 
         result["tabs_expected"] = len(portal_cfg.get("tabs", []))
         _log("  Portal Refresh: starting...")
         try:
-            from refresh_portal_tabs import refresh_portal_data
+            from pipeline.refresh.refresh_tabs import refresh_portal_data
             portal_result = refresh_portal_data(out_path, portal_cfg, base_dir, today, log)
             # Always record the per-tab results (even on a top-level portal error)
             # so downstream stale/no-data detection sees the real row counts.
@@ -455,8 +457,8 @@ def process_report(key: str, cfg: dict, base_dir: Path, today: date, log: list) 
                 if "save failed" in err or "not persisted" in err:
                     result["portal_not_persisted"] = True
         except ImportError:
-            result["warnings"].append("refresh_portal_tabs.py not found — portal refresh skipped.")
-            _log("  WARNING: refresh_portal_tabs.py not found.")
+            result["warnings"].append("refresh_tabs.py not found — portal refresh skipped.")
+            _log("  WARNING: refresh_tabs.py not found.")
         except Exception as exc:
             result["warnings"].append(f"Portal refresh failed: {exc}")
             _log(f"  Portal Refresh ERROR: {exc}")
@@ -721,7 +723,7 @@ def run_stockout_hook(key: str, r_cfg: dict, result: dict, today: date, log: lis
     if not out_file:
         return None
     try:
-        from stockout_tab import build as build_stockouts
+        from pipeline.outputs.stockout_tab import build as build_stockouts
         stats = build_stockouts(Path(out_file), today, log)
         if stats and not quiet:
             print(f"       ~~ Stockouts tab: {stats['need']:,} NEEDS ORDER "
@@ -752,7 +754,7 @@ def run_promo_prices_hook(key: str, r_cfg: dict, result: dict, today: date, log:
     if not out_file:
         return None
     try:
-        from promo_prices import build as apply_prices
+        from pipeline.outputs.promo_prices import build as apply_prices
         stats = apply_prices(Path(out_file), today, log)
         if stats and not quiet:
             print(f"       ~~ Promo prices: {stats['changed']:,} cell(s) changed "
@@ -843,7 +845,7 @@ def run_master_summary_hook(results: list, today: date, log: list,
 
     A regional leader's ask via the Director (2026-11-11): one Summary across every
     tier, store and device, in Phone File\\<month>\\Device Forecasting Report Master
-    File - All Tiers & All Devices.xlsb. master_summary.py reads COPIES of the three
+    File - All Tiers & All Devices.xlsb. device_summary.py reads COPIES of the three
     device files and never writes to them, checks its totals against theirs, and
     moves the finished sheet into place in one step (os.replace keeps the share
     link). It runs in its own process with a time limit, so a stuck Excel can't
@@ -861,9 +863,9 @@ def run_master_summary_hook(results: list, today: date, log: list,
     try:
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         proc = subprocess.run(
-            [sys.executable, "-u", str(SCRIPT_DIR / "master_summary.py"), today.isoformat()],
+            [sys.executable, "-u", str(REPO_ROOT / "pipeline" / "outputs" / "device_summary.py"), today.isoformat()],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
-            timeout=MASTER_TIMEOUT_S, cwd=str(SCRIPT_DIR), env=env,
+            timeout=MASTER_TIMEOUT_S, cwd=str(REPO_ROOT), env=env,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         rc = proc.returncode
         lines = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()]
@@ -883,15 +885,15 @@ def run_master_summary_hook(results: list, today: date, log: list,
 
 
 def _record_state(key: str, result: dict, today: date) -> None:
-    """Tell the watchdog what this pass finished (recon_state.py). Never fatal.
+    """Tell the watchdog what this pass finished (run_state.py). Never fatal.
 
     Without this the watchdog only knew about its own work: on 2026-09-10 it
     re-ran all six reports at 11:20 while this pass was still running them.
     """
     try:
-        import recon_state
+        from pipeline.self_heal import run_state
         no_data, _ = count_no_data_tabs(result)
-        recon_state.record(today, key, result.get("status"), no_data,
+        run_state.record(today, key, result.get("status"), no_data,
                            result.get("output_file"), source="main")
     except Exception:
         pass
@@ -911,7 +913,7 @@ def main():
         print("         Running in copy-only mode.\n")
 
     cfg = load_config()
-    import paths
+    from pipeline import paths
     base_dir = paths.base_dir()   # config-driven; relative paths resolve from the repo
     all_reports = cfg.get("reports", {})
 
@@ -926,7 +928,7 @@ def main():
     # refreshed all six reports against a missing folder and reported every tab
     # stale, so latest_status.txt sat red all weekend.
     try:
-        from refresh_portal_tabs import portal_daily_dir
+        from pipeline.refresh.refresh_tabs import portal_daily_dir
         _portal = next((r.get("update_rules", {}).get("portal_refresh", {}).get("portal_folder")
                      for r in all_reports.values()
                      if r.get("update_rules", {}).get("portal_refresh", {}).get("portal_folder")),
@@ -942,12 +944,12 @@ def main():
 
     # Stand down if another recon pass is already working (the watchdog healing,
     # or a manual run). Two processes driving Excel against the same workbooks
-    # collide on file locks. A process older than recon_state.HUNG_AFTER_MIN is
+    # collide on file locks. A process older than run_state.HUNG_AFTER_MIN is
     # hung, not busy: it is reported but ignored, so an orphan left by a killed
     # run cannot block every later pass.
     try:
-        import recon_state
-        others = recon_state.in_flight()
+        from pipeline.self_heal import run_state
+        others = run_state.in_flight()
         for o in others:
             if o["hung"]:
                 print(f"  NOTE: ignoring hung recon process {o['script']} "
@@ -966,7 +968,7 @@ def main():
     # orphans from 11:07 and 13:00 locked both accessory files, and the 15:00
     # run failed because of it). Never touches an Excel with a visible window.
     try:
-        from refresh_portal_tabs import sweep_orphan_excel
+        from pipeline.refresh.refresh_tabs import sweep_orphan_excel
         swept = sweep_orphan_excel(log)
         if swept:
             print(f"  Cleared {swept} orphaned Excel process(es) left by an earlier run.")
@@ -1018,7 +1020,7 @@ def main():
     # ── Post-refresh ordering analytics (rebalance, dead stock, dashboard) ────
     # Guarded: an analytics failure must never fail the recon run itself.
     try:
-        import post_refresh_analytics
+        from pipeline.outputs import transfers_and_dashboard
         log.append("\n" + "=" * 60 + "\n  Ordering Analytics\n" + "=" * 60)
         # Don't let analytics save a Rebalance sheet into a workbook whose data
         # refresh never reached disk — that overwrites stale/partial data and
@@ -1027,7 +1029,7 @@ def main():
                          if r.get("portal_not_persisted") and r.get("output_file")]
         if not_persisted:
             log.append(f"  Analytics will SKIP {len(not_persisted)} workbook(s) whose refresh did not persist")
-        for line in post_refresh_analytics.run(today, log=[], skip_paths=not_persisted):
+        for line in transfers_and_dashboard.run(today, log=[], skip_paths=not_persisted):
             log.append(line)
             print(line)
     except Exception as exc:
@@ -1040,9 +1042,9 @@ def main():
     # reported success, because they produced a zero rather than an error.
     # Read-only and guarded: it can never change an order or fail the run.
     try:
-        import acc_order_health
+        from pipeline.checks import check_order_logic
         hlog = []
-        hres = acc_order_health.run(today, hlog)
+        hres = check_order_logic.run(today, hlog)
         if hlog:
             log.append("\n" + "=" * 60 + "\n  Accessory Order Health\n" + "=" * 60)
         for line in hlog:
@@ -1064,9 +1066,9 @@ def main():
     # Reads copies and never touches the run's status: a wrong FRP is not a failed
     # refresh, so it toasts on its own rather than turning the recon routine amber.
     try:
-        import device_price_check
+        from pipeline.checks import check_device_prices
         plog = []
-        device_price_check.run(today, plog, notify=True)
+        check_device_prices.run(today, plog, notify=True)
         if plog:
             log.append("\n" + "=" * 60 + "\n  Device Price Check\n" + "=" * 60)
         for line in plog:

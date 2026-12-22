@@ -35,8 +35,8 @@ finds its legend by name, promo_prices keys on model rather than row.
 STRICTLY READ-ONLY. It opens copies and writes a text report. It cannot change
 an order quantity.
 
-    python acc_order_health.py              # today
-    python acc_order_health.py 2026-10-15
+    python pipeline/checks/check_order_logic.py              # today
+    python pipeline/checks/check_order_logic.py 2026-10-15
 """
 import collections
 import datetime
@@ -48,13 +48,13 @@ import tempfile
 from decimal import Decimal
 from typing import Optional
 
-SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]   # repo root: summaries/, state and order_history/ live here
+sys.path.insert(0, str(REPO_ROOT))
 
-import post_refresh_analytics as A
-import refresh_portal_tabs as R
+from pipeline.outputs import transfers_and_dashboard as A
+from pipeline.refresh import refresh_tabs as R
 
-REPORT_DIR = SCRIPT_DIR / "summaries"
+REPORT_DIR = REPO_ROOT / "summaries"
 
 WANTED = {
     "store": ("Store Name",),
@@ -407,7 +407,7 @@ def run(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict
     day = day or datetime.date.today()
     out = log if log is not None else []
     try:
-        state = json.loads((SCRIPT_DIR / "watchdog_state.json")
+        state = json.loads((REPO_ROOT / "watchdog_state.json")
                            .read_text(encoding="utf-8"))[str(day)]
     except Exception as exc:
         out.append(f"  Acc health: no state for {day} ({exc}) - skipped")

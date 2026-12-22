@@ -23,15 +23,16 @@
 
 Option Explicit
 
-Dim sh, fso, here, py, updater, logDir, logFile, extra, cmd, rc
+Dim sh, fso, here, root, py, updater, logDir, logFile, extra, cmd, rc
 
 Set sh  = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
-here    = fso.GetParentFolderName(WScript.ScriptFullName)
+here    = fso.GetParentFolderName(WScript.ScriptFullName)   ' scheduler\
+root    = fso.GetParentFolderName(here)                      ' repo root
 py      = "python.exe"   ' interpreter on PATH; set a full path here if needed
-updater = fso.BuildPath(here, "daily_recon_updater.py")
-logDir  = fso.BuildPath(here, "logs")
+updater = fso.BuildPath(root, "pipeline\run_daily_refresh.py")
+logDir  = fso.BuildPath(root, "logs")
 If Not fso.FolderExists(logDir) Then fso.CreateFolder logDir
 
 ' A NEW log file per run. One shared scheduled_run.log let a hung pass's

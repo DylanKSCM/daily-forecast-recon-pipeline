@@ -13,7 +13,7 @@ WHAT GOES IN IT
 One line per (store, model) the store does NOT stock and has never sold, where
 the store sells speakers (>= QUALIFY_UNITS_30D in 30 days) and the model is
 proven elsewhere - capped at MAX_NEW_MODELS per store. Thresholds are the
-Director's, set 2026-09-29. See mp_distribution_gap.py for how they were chosen and
+Director's, set 2026-09-29. See house_brand_gap_analysis.py for how they were chosen and
 for the economics: at these settings the median line is ~250 days of stock
 against the system's own 45-day max_doh, so this is a breadth decision, not a
 demand forecast.
@@ -23,8 +23,8 @@ the ship-to id used on vendor POs - joined on Store Name, and the build FAILS
 rather than emitting a line whose store could not be resolved. A wrong ship-to
 sends stock to the wrong door.
 
-    python mp_order_file.py             # today
-    python mp_order_file.py 2026-09-29
+    python pipeline/outputs/house_brand_order_file.py             # today
+    python pipeline/outputs/house_brand_order_file.py 2026-09-29
 """
 import collections
 import csv
@@ -35,12 +35,12 @@ import shutil
 import sys
 from typing import Optional
 
-SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]   # repo root: summaries/, state and order_history/ live here
+sys.path.insert(0, str(REPO_ROOT))
 
-import mp_distribution_gap as G
-import post_refresh_analytics as A
-import refresh_portal_tabs as R
+from pipeline.outputs import house_brand_gap_analysis as G
+from pipeline.outputs import transfers_and_dashboard as A
+from pipeline.refresh import refresh_tabs as R
 
 # SKUs kept out of the upload, applied AFTER the per-store cap - so excluding
 # one DROPS that line rather than freeing the slot for a third-choice model.
@@ -74,7 +74,7 @@ VENDOR_ACCOUNT_EMAIL = "orders@example.com"   # synthetic
 HEADER = ["SHIP_TO_LOCATION_ID", "VENDOR_ID", "SKU", "ORDER_QUANTITY",
           "SHIP_VIA", "VENDOR_ACCOUNT_ID", "VENDOR_ACCOUNT_EMAIL"]
 
-import paths
+from pipeline import paths
 OUT_DIR = paths.folder("accessory_orders")    # config-driven (recon_config.json)
 SUMMARY_SHEET = "Store Summary"
 
@@ -135,7 +135,7 @@ def _store_uids(path: pathlib.Path, log: list) -> dict:
 def build(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict:
     day = day or datetime.date.today()
     out = log if log is not None else []
-    state = json.loads((SCRIPT_DIR / "watchdog_state.json").read_text(encoding="utf-8"))[str(day)]
+    state = json.loads((REPO_ROOT / "watchdog_state.json").read_text(encoding="utf-8"))[str(day)]
 
     lines, unresolved, stats = [], [], []
     for key, tier in G.TIERS:

@@ -5,15 +5,15 @@ No Excel, no portal, no network. Works on any OS with Python 3.10+ and openpyxl.
 What runs here is the production code, imported from the repo - this script only
 supplies inputs (built from sample_data/*.csv) and collects outputs:
 
-  1. file_portal_exports   files portal exports by their internal "Date:" banner
-  2. refresh_portal_tabs   header-mapped ETL: build_col_mapping, _build_active_filters,
+  1. file_exports   files portal exports by their internal "Date:" banner
+  2. refresh_tabs   header-mapped ETL: build_col_mapping, _build_active_filters,
                         _row_passes - the exact filter logic each workbook tab uses
-  3. daily_recon_updater  stale-tab guard, overall verdict, summary + alert files
-  4. post_refresh_analytics  transfer suggestions + the HTML ordering dashboard
-  5. mp_distribution_gap  mis-seeded units and distribution gaps (house brand)
-  6. acc_order_health   order-logic health check (catches a vocabulary mismatch
+  3. run_daily_refresh  stale-tab guard, overall verdict, summary + alert files
+  4. transfers_and_dashboard  transfer suggestions + the HTML ordering dashboard
+  5. house_brand_gap_analysis  mis-seeded units and distribution gaps (house brand)
+  6. check_order_logic   order-logic health check (catches a vocabulary mismatch
                         planted in the sample data)
-  7. device_price_check  Summary FRP vs portal cost (catches a stale FRP)
+  7. check_device_prices  Summary FRP vs portal cost (catches a stale FRP)
   8. promo_prices       which promo price set is in force today
 
 What does NOT run here (needs Windows, desktop Excel and the live portal exports):
@@ -37,15 +37,15 @@ sys.path.insert(0, str(REPO))
 
 import openpyxl                                        # noqa: E402
 
-import paths                                           # noqa: E402
-import refresh_portal_tabs as R                           # noqa: E402
-import daily_recon_updater as D                        # noqa: E402
-import post_refresh_analytics as A                     # noqa: E402
-import mp_distribution_gap as G                        # noqa: E402
-import acc_order_health as H                           # noqa: E402
-import device_price_check as P                         # noqa: E402
-import promo_prices                                    # noqa: E402
-import file_portal_exports as F                           # noqa: E402
+from pipeline import paths                              # noqa: E402
+from pipeline.refresh import refresh_tabs as R          # noqa: E402
+from pipeline import run_daily_refresh as D             # noqa: E402
+from pipeline.outputs import transfers_and_dashboard as A     # noqa: E402
+from pipeline.outputs import house_brand_gap_analysis as G    # noqa: E402
+from pipeline.checks import check_order_logic as H      # noqa: E402
+from pipeline.checks import check_device_prices as P    # noqa: E402
+from pipeline.outputs import promo_prices               # noqa: E402
+from pipeline.ingest import file_exports as F           # noqa: E402
 
 SAMPLE = REPO / "sample_data"
 OUT = REPO / "demo_output"
@@ -83,7 +83,7 @@ def say(lines, msg=""):
 
 def reset_workspace():
     if paths.base_dir() != WORKSPACE.resolve():
-        sys.exit(f"recon_config.json base_dir points at {paths.base_dir()}; the demo only runs "
+        sys.exit(f"config/recon_config.json base_dir points at {paths.base_dir()}; the demo only runs "
                  f"against the bundled workspace ({WORKSPACE}). Set base_dir back to \"workspace\".")
     if WORKSPACE.exists():
         if not (WORKSPACE / MARKER).exists():
@@ -186,7 +186,7 @@ def etl_report(key: str, cfg: dict, portal_dir: Path, today: date, log: list, ou
 # ── 4. transfers + dashboard ───────────────────────────────────────────────────
 
 def acc_rows():
-    """Forecasting Sheet rows in the shape post_refresh_analytics.read_rows returns."""
+    """Forecasting Sheet rows in the shape transfers_and_dashboard.read_rows returns."""
     out = []
     for i, r in enumerate(read_csv("acc_forecasting_sheet.csv"), start=2):
         sales = float(r["21 Day Sales"])
@@ -201,7 +201,7 @@ def acc_rows():
 def dashboard(today: date, out: list) -> Path:
     rows = acc_rows()
     transfers = A.build_transfers(rows, 21, 42)          # target / max days on hand, as in find_workbooks
-    # The aggregation below is the same as post_refresh_analytics.run() does per workbook.
+    # The aggregation below is the same as transfers_and_dashboard.run() does per workbook.
     hot, dead, dead_units, dead_value = {}, {}, 0.0, 0.0
     for x in rows:
         if x["flag"] == "STOCKOUT-SELLING":
@@ -252,10 +252,10 @@ def main():
     reset_workspace()
     say(out, f"DEMO RUN {today} - synthetic data only\n")
 
-    say(out, "1. Filing portal exports by their internal Date: banner (file_portal_exports)")
+    say(out, "1. Filing portal exports by their internal Date: banner (file_exports)")
     downloads = write_exports(today, args.with_inventory)
     argv = sys.argv
-    sys.argv = ["file_portal_exports.py", str(downloads), "--apply"]
+    sys.argv = ["file_exports.py", str(downloads), "--apply"]
     try:
         import contextlib
         import io
@@ -268,21 +268,21 @@ def main():
     portal_dir = R.portal_daily_dir(paths.base_dir(), today)
     say(out, f"  today's export folder -> {portal_dir.relative_to(REPO) if portal_dir else 'NONE'}\n")
 
-    say(out, "2. Header-mapped ETL with the production row filters (refresh_portal_tabs)")
+    say(out, "2. Header-mapped ETL with the production row filters (refresh_tabs)")
     cfg = D.load_config()
     results = [etl_report(k, cfg["reports"][k], portal_dir, today, log, out) for k in DEMO_REPORTS]
 
-    say(out, "\n3. Stale guard and overall verdict (daily_recon_updater)")
+    say(out, "\n3. Stale guard and overall verdict (run_daily_refresh)")
     overall = D.compute_overall(results)
     say(out, f"  Overall: {overall['message']}")
     spath = D.write_summary(results, today, log)
     D.write_alert_file(results, overall, today)
     say(out, f"  summary -> {spath.relative_to(REPO)}")
 
-    say(out, "\n4. Transfer suggestions and ordering dashboard (post_refresh_analytics)")
+    say(out, "\n4. Transfer suggestions and ordering dashboard (transfers_and_dashboard)")
     dashboard(today, out)
 
-    say(out, "\n5. House-brand distribution gaps (mp_distribution_gap.analyse_tier)")
+    say(out, "\n5. House-brand distribution gaps (house_brand_gap_analysis.analyse_tier)")
     hb = [dict(r, sales=float(r["sales"]), stock=float(r["stock"]), order=float(r["order"]),
                cost=float(r["cost"]), min=float(r["min"])) for r in read_csv("house_brand_sheet.csv")]
     res = G.analyse_tier(hb, "House Brand (synthetic)")
@@ -297,7 +297,7 @@ def main():
                 w.writeheader()
                 w.writerows(res[name])
 
-    say(out, "\n6. Accessory order-logic health check (acc_order_health.check_file)")
+    say(out, "\n6. Accessory order-logic health check (check_order_logic.check_file)")
     fs = read_csv("acc_forecasting_sheet.csv")
     header = tuple(fs[0].keys())
     data = dict(header=header, rows=[tuple(num(r[h]) for h in header) for r in fs],
@@ -308,7 +308,7 @@ def main():
         for smp in samples[:3]:
             say(out, f"           - {smp}")
 
-    say(out, "\n7. Device price check (device_price_check.check)")
+    say(out, "\n7. Device price check (check_device_prices.check)")
     model_of = {r["SKU"]: P._norm(r["Model"]) for r in read_csv("product_config.csv")}
     costs = collections.defaultdict(collections.Counter)
     for r in read_csv("aged_inventory.csv"):

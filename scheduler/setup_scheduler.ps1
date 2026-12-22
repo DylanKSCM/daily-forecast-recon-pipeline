@@ -35,8 +35,9 @@
 # ============================================================
 
 $TaskName   = "Daily Recon"
-$ScriptDir  = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$Script     = Join-Path $ScriptDir "daily_recon_updater.py"
+$ScriptDir  = Split-Path -Parent $MyInvocation.MyCommand.Definition   # scheduler\
+$RepoRoot   = Split-Path -Parent $ScriptDir                            # repo root
+$Script     = Join-Path $RepoRoot "pipeline\run_daily_refresh.py"
 $Python     = (Get-Command python -ErrorAction SilentlyContinue).Source   # set a full path here if needed
 # 24-hour format. Kept >= 2h apart so a still-running pass (ExecutionTimeLimit
 # 1h45m) is never overlapped by the next fire.
@@ -46,7 +47,7 @@ $RunTimes   = @("11:00", "13:00", "15:00", "17:00")
 if (-not $Python -or -not (Test-Path $Python)) { Write-Error "Python not found: $Python"; exit 1 }
 if (-not (Test-Path $Script)) { Write-Error "Updater script not found: $Script"; exit 1 }
 
-# Launch python DIRECTLY — NOT via run_daily_recon.bat / cmd. The batch/cmd
+# Launch python DIRECTLY — NOT via run_daily_refresh.bat / cmd. The batch/cmd
 # wrapper was the source of a repeating failure: scheduled runs zombied
 # (LastTaskResult 3221225786), leaving a headless EXCEL.EXE holding workbook
 # locks and today's files stale (observed 07-21, 07-27, 07-28, 07-29). The
@@ -56,7 +57,7 @@ if (-not (Test-Path $Script)) { Write-Error "Updater script not found: $Script";
 $Action = New-ScheduledTaskAction `
     -Execute $Python `
     -Argument "`"$Script`"" `
-    -WorkingDirectory $ScriptDir
+    -WorkingDirectory $RepoRoot
 
 # One DAILY trigger per entry in $RunTimes (see header for why staggered).
 # Same-day re-runs (a later trigger, or a manual "update now") refresh IN PLACE
@@ -116,7 +117,7 @@ Write-Host "  Runs  : Daily at $($RunTimes -join ', ')"
 Write-Host "  Script: $Script"
 # ($LogFile was never defined — this printed an empty path until 2026-08-06.
 #  The pipeline writes its own summary/ALERT files instead.)
-Write-Host "  Output: $(Join-Path $ScriptDir 'summaries')"
+Write-Host "  Output: $(Join-Path $RepoRoot 'summaries')"
 Write-Host ""
 Write-Host "To run it right now:"
 Write-Host "  Start-ScheduledTask -TaskName '$TaskName'"

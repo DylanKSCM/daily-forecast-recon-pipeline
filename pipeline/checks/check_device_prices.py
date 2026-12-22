@@ -29,11 +29,11 @@ for why: well over a hundred alerts in under two weeks taught everyone to swipe
 them away unread. A pass
 that could not read every file clears nothing, since it cannot tell.
 
-COLUMNS ARE RESOLVED BY HEADER, as in acc_order_health.py. READ-ONLY on the
+COLUMNS ARE RESOLVED BY HEADER, as in check_order_logic.py. READ-ONLY on the
 workbooks: it reads copies with pyxlsb and never starts Excel.
 
-    python device_price_check.py              # today, report only
-    python device_price_check.py 2026-10-30   # no ledger, no toast, no ALERTS.md
+    python pipeline/checks/check_device_prices.py              # today, report only
+    python pipeline/checks/check_device_prices.py 2026-10-30   # no ledger, no toast, no ALERTS.md
 """
 import collections
 import datetime
@@ -46,14 +46,14 @@ import sys
 import tempfile
 from typing import Optional
 
-SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]   # repo root: summaries/, state and order_history/ live here
+sys.path.insert(0, str(REPO_ROOT))
 
-import promo_prices
+from pipeline.outputs import promo_prices
 
-REPORT_DIR = SCRIPT_DIR / "summaries"
-LEDGER = SCRIPT_DIR / "device_price_check_state.json"
-ALERTS_MD = SCRIPT_DIR.parent / "routine_health" / "ALERTS.md"
+REPORT_DIR = REPO_ROOT / "summaries"
+LEDGER = REPO_ROOT / "device_price_check_state.json"
+ALERTS_MD = REPO_ROOT.parent / "routine_health" / "ALERTS.md"
 ALERTS_HEAD_LINES = 4       # collect_routine_health.ps1 splices under the same 4 lines
 
 SUMMARY = "Summary"
@@ -157,15 +157,15 @@ def _fix(model: str, portal: float, priced: set) -> str:
     confirm = f"Confirm ${portal:,.2f} against the carrier price-change email or the latest rundown"
     if _norm(model) in priced:
         return (f'{confirm}, then set "frp": {portal} for "{model}" under "models" in '
-                r"promo_prices.json. The next pass writes it to every device file.")
-    return (f'{confirm}. "{model}" is not in promo_prices.json, so its row is hand-typed: add it under '
+                r"config/promo_prices.json. The next pass writes it to every device file.")
+    return (f'{confirm}. "{model}" is not in config/promo_prices.json, so its row is hand-typed: add it under '
             f'"models" with "frp": {portal}, or correct Summary column Z in the newest device file.')
 
 
 def _device_files(day: datetime.date) -> list:
     """(report name, path) for today's device workbooks, from the shared recon state."""
-    reports = json.loads((SCRIPT_DIR / "recon_config.json").read_text(encoding="utf-8"))["reports"]
-    state = json.loads((SCRIPT_DIR / "watchdog_state.json").read_text(encoding="utf-8")).get(str(day), {})
+    reports = json.loads((REPO_ROOT / "config" / "recon_config.json").read_text(encoding="utf-8"))["reports"]
+    state = json.loads((REPO_ROOT / "watchdog_state.json").read_text(encoding="utf-8")).get(str(day), {})
     files = []
     for key, cfg in reports.items():
         if cfg.get("promo_prices") and cfg.get("enabled", True):

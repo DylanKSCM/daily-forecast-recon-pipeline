@@ -34,11 +34,11 @@ from datetime import date, datetime
 
 from pyxlsb import open_workbook
 
-RECON = pathlib.Path(__file__).resolve().parent
-if str(RECON) not in sys.path:
-    sys.path.insert(0, str(RECON))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]   # so `pipeline` imports work when run as a script
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import paths
+from pipeline import paths
 PHONE_DIR = paths.folder("phone_files")    # config-driven (recon_config.json)
 MASTER_NAME = "Device Forecasting Report Master File - All Tiers & All Devices.xlsb"
 TIER_FILES = ["Tier 1", "Tier 2", "Tier 3-4-5"]
@@ -416,7 +416,7 @@ def footer(model_rows, stores, byod, ship):
 def write_master(t1_copy: pathlib.Path, plan, log):
     """Lay the sheet out in a fresh Excel from the Tier 1 Summary's formatting."""
     import win32com.client as win32
-    import refresh_portal_tabs as R
+    from pipeline.refresh import refresh_tabs as R
 
     total_rows, secs, tiers = plan["total_rows"], plan["secs"], plan["tiers"]
     app, pid = R._spawn_excel(win32)

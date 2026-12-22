@@ -1,7 +1,7 @@
 """Post-refresh ordering analytics.
 
-Runs after the daily forecasting refresh (called by daily_recon_updater, or
-standalone: python post_refresh_analytics.py [YYYY-MM-DD]). For the current
+Runs after the daily forecasting refresh (called by run_daily_refresh, or
+standalone: python pipeline/outputs/transfers_and_dashboard.py [YYYY-MM-DD]). For the current
 day's Acc Forecasting + House Brand files it:
 
   1. Computes overstock/dead -> stockout TRANSFER suggestions per SKU
@@ -22,14 +22,18 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parents[2]   # so `pipeline` imports work when run as a script
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 # reuse the zombie-proof Excel lifecycle helpers (single source of truth)
-from refresh_portal_tabs import (_spawn_excel, _teardown_excel, _save_with_retry,
+from pipeline.refresh.refresh_tabs import (_spawn_excel, _teardown_excel, _save_with_retry,
                               disable_autosave, restore_autosave)
 
-import paths
+from pipeline import paths
 ACC_DIR = paths.folder("acc_forecasting")        # config-driven (recon_config.json)
-HIST_DIR = Path(__file__).resolve().parent / "order_history"
-CSS_PATH = Path(__file__).resolve().parent / "assets" / "dashboard.css"
+HIST_DIR = paths.REPO / "order_history"
+CSS_PATH = paths.REPO / "assets" / "dashboard.css"
 
 MONTH_DIR_FMT = "%B %y"          # "July 26"
 ACC_NAME_FMT = "Acc Forecasting %m-%d-26.xlsb"
@@ -78,7 +82,7 @@ def find_workbooks(day: date):
              for t in ("1-2", "3-4-5")],
             [("Acc Forecasting", d / f"Acc Forecasting {stamp}.xlsb")],
         ]),
-        (MP_COLS, 21, 45, [                                            # House Brand
+        (HOUSE_BRAND_COLS, 21, 45, [                                            # House Brand
             [(f"House Brand Tier {t}", d / f"Acc Forecasting {stamp} House Brand Tier {t}.xlsb")
              for t in ("1-2", "3-4-5")],
             [("House Brand", d / f"Acc Forecasting {stamp} House Brand.xlsb")],
@@ -102,7 +106,7 @@ def find_workbooks(day: date):
 ACC_COLS = dict(store=2, district=3, model=4, type=5, color=6, key=8, sales=11,
                 sales7=12, instock=17, pos=18, stock=19, doh=20, order=26,
                 sku=27, vendor=28, cost=29, pname=40, flag=41, vel_div=21.0)
-MP_COLS = dict(store=2, district=3, model=4, type=4, color=5, key=7, sales=8,
+HOUSE_BRAND_COLS = dict(store=2, district=3, model=4, type=4, color=5, key=7, sales=8,
                sales7=9, vel=17, instock=12, pos=13, stock=14, doh=11, order=21,
                sku=22, vendor=23, cost=24, pname=35, flag=38, vel_div=30.0)
 

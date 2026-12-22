@@ -47,7 +47,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Optional
 
-CONFIG = Path(__file__).resolve().parent / "promo_prices.json"
+CONFIG = Path(__file__).resolve().parents[2] / "config" / "promo_prices.json"
 SHEET = "Summary"
 COST_SHEET = "Product Config"
 AGED_SHEET = "Aged Inventory"
@@ -233,7 +233,7 @@ def sync_product_config_cost(excel, wb, log: list) -> int:
 
 def build(workbook_path: Path, today: date, log: list) -> Optional[dict]:
     """Apply promo prices to one device workbook. Returns stats, or None."""
-    import refresh_portal_tabs as R
+    from pipeline.refresh import refresh_tabs as R
     try:
         import win32com.client as win32
     except ImportError:

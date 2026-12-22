@@ -4,16 +4,17 @@ REM  Daily Recon File Updater
 REM  Double-click this file to run all three forecasting reports.
 REM
 REM  To run a single report, call this script with one of:
-REM    run_daily_recon.bat house_brand_forecasting
-REM    run_daily_recon.bat accessory_forecasting
-REM    run_daily_recon.bat device_forecasting
+REM    run_daily_refresh.bat house_brand_forecasting
+REM    run_daily_refresh.bat accessory_forecasting
+REM    run_daily_refresh.bat device_forecasting
 REM
 REM  Requirements:
 REM    pip install -r requirements.txt
 REM ============================================================
 
 setlocal
-set SCRIPT_DIR=%~dp0
+REM This file lives in scheduler\; the repo root is one level up.
+set ROOT=%~dp0..\
 set PYTHON=python
 
 REM Try py launcher first (standard Windows Python install)
@@ -26,9 +27,9 @@ echo Run date: %DATE%
 echo.
 
 if "%~1"=="" (
-    %PYTHON% "%SCRIPT_DIR%daily_recon_updater.py"
+    %PYTHON% "%ROOT%pipeline\run_daily_refresh.py"
 ) else (
-    %PYTHON% "%SCRIPT_DIR%daily_recon_updater.py" %*
+    %PYTHON% "%ROOT%pipeline\run_daily_refresh.py" %*
 )
 
 set EXIT_CODE=%ERRORLEVEL%
@@ -36,7 +37,7 @@ set EXIT_CODE=%ERRORLEVEL%
 if %EXIT_CODE% NEQ 0 (
     echo.
     echo One or more reports had issues. Check the summary in:
-    echo %SCRIPT_DIR%summaries\
+    echo %ROOT%summaries\
     echo.
 ) else (
     echo.

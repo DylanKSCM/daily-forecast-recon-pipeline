@@ -38,18 +38,18 @@ import pathlib
 import sys
 from typing import Optional
 
-SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]   # repo root: summaries/, state and order_history/ live here
+sys.path.insert(0, str(REPO_ROOT))
 
-import post_refresh_analytics as A
-import refresh_portal_tabs as R
+from pipeline.outputs import transfers_and_dashboard as A
+from pipeline.refresh import refresh_tabs as R
 
 MIN_COL = 18                 # "Minimum or Mix %" on the Forecasting Sheet
 QUALIFY_UNITS_30D = 1        # a store selling >=1 speaker/30d is a speaker seller
 MAX_NEW_MODELS = 2           # never propose more than this many new models a store
 MIN_SELLERS_PROVEN = 5       # a model must sell in >=5 stores to count as proven
 SEED_QTY = 1                 # match the existing minimum rule's unit
-OUT_DIR = SCRIPT_DIR / "order_history"
+OUT_DIR = REPO_ROOT / "order_history"
 
 TIERS = (("house_brand_tier_1_2", "House Brand Tier 1-2"),
          ("house_brand_tier_3_4_5", "House Brand Tier 3-4-5"))
@@ -75,7 +75,7 @@ def _read(path: pathlib.Path, log: list):
         wb = excel.Workbooks.Open(str(tmp), UpdateLinks=0)
         ws = wb.Sheets("Forecasting Sheet")
         last = A._last_filled_row(ws, 1)
-        rows = A.read_rows(excel, wb, A.MP_COLS, last)
+        rows = A.read_rows(excel, wb, A.HOUSE_BRAND_COLS, last)
         raw = []
         r = 2
         while r <= last:
@@ -190,27 +190,27 @@ def run(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict
 
     day = day or datetime.date.today()
     out = log if log is not None else []
-    state_path = SCRIPT_DIR / "watchdog_state.json"
+    state_path = REPO_ROOT / "watchdog_state.json"
     try:
         state = json.loads(state_path.read_text(encoding="utf-8"))[str(day)]
     except Exception as exc:
-        out.append(f"  MP gap: no state for {day} ({exc}) - skipped")
+        out.append(f"  House-brand gap: no state for {day} ({exc}) - skipped")
         return {}
 
     all_gaps, all_miss, all_stats = [], [], []
     for key, tier in TIERS:
         rec = state.get(key)
         if not rec or not rec.get("output_file"):
-            out.append(f"  MP gap: {key} not in state - skipped")
+            out.append(f"  House-brand gap: {key} not in state - skipped")
             continue
         path = pathlib.Path(rec["output_file"])
         if not path.exists():
-            out.append(f"  MP gap: {path.name} not found - skipped")
+            out.append(f"  House-brand gap: {path.name} not found - skipped")
             continue
         try:
             rows = _read(path, out)
         except Exception as exc:
-            out.append(f"  MP gap: {tier} unreadable ({exc}) - skipped")
+            out.append(f"  House-brand gap: {tier} unreadable ({exc}) - skipped")
             continue
         res = analyse_tier(rows, tier)
         all_gaps += res["gaps"]
@@ -218,7 +218,7 @@ def run(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict
         all_stats.append(res["stats"])
         s = res["stats"]
         out.append(
-            f"  MP gap {tier}: {s['qualifying']}/{s['stores']} stores qualify "
+            f"  House-brand gap {tier}: {s['qualifying']}/{s['stores']} stores qualify "
             f"(>={QUALIFY_UNITS_30D}u/30d) | {s['gap_units']} unit(s) proposed "
             f"across {s['gap_stores']} store(s), ~{s['exp_units_30d']:.0f}u/30d "
             f"upside | {s['misseed_units']} mis-seeded unit(s) "
@@ -226,7 +226,7 @@ def run(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict
 
     OUT_DIR.mkdir(exist_ok=True)
     if all_gaps:
-        p = OUT_DIR / f"mp_distribution_gap_{day}.csv"
+        p = OUT_DIR / f"house_brand_gap_{day}.csv"
         cols = ["tier", "store", "district", "product", "sku", "vendor", "qty",
                 "unit_cost", "carriers", "sellers", "product_units_30d",
                 "exp_units_30d", "store_units_30d", "rank_in_store"]
@@ -234,16 +234,16 @@ def run(day: Optional[datetime.date] = None, log: Optional[list] = None) -> dict
             w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
             w.writeheader()
             w.writerows(all_gaps)
-        out.append(f"  MP gap: {p}")
+        out.append(f"  House-brand gap: {p}")
     if all_miss:
-        p = OUT_DIR / f"mp_misseeded_{day}.csv"
+        p = OUT_DIR / f"house_brand_misseeded_{day}.csv"
         cols = ["tier", "store", "district", "product", "sku", "vendor", "qty",
                 "unit_cost", "value", "store_units_30d", "reason"]
         with open(p, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
             w.writeheader()
             w.writerows(all_miss)
-        out.append(f"  MP misseeds: {p}")
+        out.append(f"  House-brand misseeds: {p}")
     return dict(gaps=all_gaps, misseeds=all_miss, stats=all_stats)
 
 

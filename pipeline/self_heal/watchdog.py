@@ -34,10 +34,10 @@ its 0-row abort guard refuses to clear a destination when the source export
 yields nothing.
 
 USAGE
-    python recon_watchdog.py            # heal today
-    python recon_watchdog.py --force    # ignore state, run every enabled report
-    python recon_watchdog.py --dry-run  # report what it would do, run nothing
-    python recon_watchdog.py --date 2026-09-09
+    python pipeline/self_heal/watchdog.py            # heal today
+    python pipeline/self_heal/watchdog.py --force    # ignore state, run every enabled report
+    python pipeline/self_heal/watchdog.py --dry-run  # report what it would do, run nothing
+    python pipeline/self_heal/watchdog.py --date 2026-09-09
 """
 import argparse
 import json
@@ -47,15 +47,15 @@ import traceback
 from datetime import date, datetime
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR))
+REPO_ROOT = Path(__file__).resolve().parents[2]     # repo root: state and logs live here
+sys.path.insert(0, str(REPO_ROOT))
 
-import daily_recon_updater as D
-import refresh_portal_tabs as R
-import recon_state
+from pipeline import run_daily_refresh as D
+from pipeline.refresh import refresh_tabs as R
+from pipeline.self_heal import run_state
 
-STATE_PATH = SCRIPT_DIR / "watchdog_state.json"
-LOG_PATH = SCRIPT_DIR / "logs" / "watchdog.log"
+STATE_PATH = REPO_ROOT / "watchdog_state.json"
+LOG_PATH = REPO_ROOT / "logs" / "watchdog.log"
 RETRIES = 1          # one retry per report; a second failure is a real problem
 ORPHAN_AGE_MIN = 20  # never below this: a live refresh's Excel looks identical
                      # to an orphan (headless, no window). Reaping one mid-run
@@ -108,10 +108,10 @@ def _output_path(cfg: dict, base_dir: Path, day: date) -> Path:
 
 
 def _is_done(key: str, cfg: dict, base_dir: Path, day: date, state: dict) -> bool:
-    """Delegates to recon_state: records from the main pass and the day's
+    """Delegates to run_state: records from the main pass and the day's
     summary count, not just this watchdog's own work, and after 17:00 only a
     post-17:00 refresh counts (the ~4 PM re-export)."""
-    return recon_state.is_done(day, key, cfg.get("name", key))
+    return run_state.is_done(day, key, cfg.get("name", key))
 
 
 def _full_results(results: list, reports: dict, day: date) -> list:
@@ -119,8 +119,8 @@ def _full_results(results: list, reports: dict, day: date) -> list:
     from the shared state or the existing summary, so a heal-written summary
     lists the whole day instead of a misleading subset."""
     have = {r.get("report") for r in results}
-    state = recon_state.load().get(str(day), {})
-    evidence = recon_state.summary_evidence(day)
+    state = run_state.load().get(str(day), {})
+    evidence = run_state.summary_evidence(day)
     full = list(results)
     for key, cfg in reports.items():
         name = cfg.get("name", key)
@@ -150,7 +150,7 @@ def main() -> int:
 
     day = date.fromisoformat(args.date) if args.date else date.today()
     cfg_all = D.load_config()
-    import paths
+    from pipeline import paths
     base_dir = paths.base_dir()   # config-driven; relative paths resolve from the repo
     reports = {k: v for k, v in cfg_all.get("reports", {}).items() if v.get("enabled")}
 
@@ -179,11 +179,11 @@ def main() -> int:
     if not todo:
         _flush_log(day)
         return 0
-    others = recon_state.in_flight()
+    others = run_state.in_flight()
     for o in others:
         if o["hung"]:
             _log(f"HUNG recon process ignored: {o['script']} (pid {o['pid']}, "
-                 f"{o['age_min']:.0f} min old, past {recon_state.HUNG_AFTER_MIN} min) "
+                 f"{o['age_min']:.0f} min old, past {run_state.HUNG_AFTER_MIN} min) "
                  f"- reap it manually; it may hold a workbook lock")
     busy = [o for o in others if not o["hung"]]
     if busy:
@@ -242,9 +242,9 @@ def main() -> int:
                  f"{time.time()-t0:,.0f}s")
 
             # Record every outcome, not only success, so the main pass and the
-            # watchdog share one view of the day (recon_state.py).
+            # watchdog share one view of the day (run_state.py).
             try:
-                recon_state.record(day, key, status, no_data,
+                run_state.record(day, key, status, no_data,
                                    result.get("output_file"), source="watchdog")
             except Exception as exc:
                 _log(f"  {key}: WARN could not record state: {exc}")

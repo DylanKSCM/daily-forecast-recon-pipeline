@@ -266,7 +266,7 @@ def _read_tab(ws, names, key):
     by NAME in the first rows, never by column letter (the 10-15 template drift
     zeroed analytics for six days by shifting hard-coded columns). Reads down to
     the last filled row of `key`, ignoring any AutoFilter."""
-    from post_refresh_analytics import _last_filled_row
+    from pipeline.outputs.transfers_and_dashboard import _last_filled_row
     top = ws.Range(ws.Cells(1, 1), ws.Cells(6, 80)).Value
     for h, row in enumerate(top, start=1):
         hdr = [_txt(v) for v in row]
@@ -445,7 +445,7 @@ def build(workbook_path: Path, today: date, log: list) -> Optional[dict]:
     Never raises: a failure here must not fail the day's data refresh, so
     problems are logged and reported as None.
     """
-    import refresh_portal_tabs as R
+    from pipeline.refresh import refresh_tabs as R
     try:
         import win32com.client as win32
     except ImportError:

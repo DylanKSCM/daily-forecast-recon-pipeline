@@ -1,6 +1,6 @@
 """Shared per-day completion state for the recon pipeline.
 
-Both the main pass (daily_recon_updater.main) and recon_watchdog.py record every
+Both the main pass (run_daily_refresh.main) and watchdog.py record every
 report outcome in watchdog_state.json, and the day's summary file also counts as
 proof of completion. So the watchdog heals what is genuinely missing, not merely
 what it did not run itself.
@@ -27,9 +27,9 @@ from datetime import date, datetime, time as dtime
 from pathlib import Path
 from typing import Optional
 
-HERE = Path(__file__).resolve().parent
-STATE_PATH = HERE / "watchdog_state.json"
-SUMMARY_DIR = HERE / "summaries"
+REPO_ROOT = Path(__file__).resolve().parents[2]     # state and summaries live at the repo root
+STATE_PATH = REPO_ROOT / "watchdog_state.json"
+SUMMARY_DIR = REPO_ROOT / "summaries"
 
 # After this time of day, only refreshes made at or after it count as done: the
 # 17:00 pass reads the ~4 PM re-exports and is the authoritative one. A time
@@ -42,7 +42,7 @@ AUTHORITATIVE_PASS = dtime(17, 0)
 HUNG_AFTER_MIN = 125
 
 KEEP_DAYS = 14
-RECON_SCRIPTS = ("daily_recon_updater.py", "run_one_report.py", "recon_watchdog.py")
+RECON_SCRIPTS = ("run_daily_refresh.py", "run_one_report.py", "watchdog.py")
 
 _OK_LINE = re.compile(r"^\s*\[\s*OK\s*\]\s+(.+?)\s*$")
 _FILE_LINE = re.compile(r"^\s*File\s*:\s*(.+?)\s*$")

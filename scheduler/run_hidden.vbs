@@ -1,6 +1,7 @@
 ' Generic hidden launcher: run_hidden.vbs <script.py> [arg ...]
+' <script.py> is relative to the repo root, e.g. pipeline\self_heal\watchdog.py
 '
-' Same purpose as run_recon_hidden.vbs, but takes the target script as an
+' Same purpose as run_daily_refresh_hidden.vbs, but takes the target script as an
 ' argument so any scheduled Python step can use it.
 '
 ' WHY: a Task Scheduler action that executes python.exe directly under
@@ -16,7 +17,7 @@
 
 Option Explicit
 
-Dim sh, fso, here, py, target, logDir, logFile, args, i, cmd, rc
+Dim sh, fso, here, root, py, target, logDir, logFile, args, i, cmd, rc
 
 If WScript.Arguments.Count < 1 Then
   WScript.Echo "usage: run_hidden.vbs <script.py> [args]"
@@ -26,10 +27,11 @@ End If
 Set sh  = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
-here    = fso.GetParentFolderName(WScript.ScriptFullName)
+here    = fso.GetParentFolderName(WScript.ScriptFullName)   ' scheduler\
+root    = fso.GetParentFolderName(here)                      ' repo root
 py      = "python.exe"   ' interpreter on PATH; set a full path here if needed
-target  = fso.BuildPath(here, WScript.Arguments(0))
-logDir  = fso.BuildPath(here, "logs")
+target  = fso.BuildPath(root, WScript.Arguments(0))
+logDir  = fso.BuildPath(root, "logs")
 If Not fso.FolderExists(logDir) Then fso.CreateFolder logDir
 
 ' A NEW log file per run. One shared scheduled_run.log let a hung pass's

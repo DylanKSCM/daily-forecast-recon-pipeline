@@ -141,7 +141,7 @@ def main():
 
     # ── Accessory Forecasting Sheet (post-refresh workbook view) ──────────────
     # 'Screen Glass' is spelled 'Glass' in the Breakdown on purpose: the class
-    # of fault acc_order_health.py was written to catch.
+    # of fault check_order_logic.py was written to catch.
     types = [("Case + Glass Bundle", "ACC-CGB-A1", "Vendor A", 18.0, 5),
              ("Screen Glass", "ACC-GLS-A1", "Vendor A", 6.5, 7),
              ("Charger", "ACC-CHG-B1", "Vendor B", 9.0, 3),

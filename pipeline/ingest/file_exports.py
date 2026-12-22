@@ -1,5 +1,5 @@
 r"""
-file_portal_exports.py -- File portal exports into Filed Exports\<YYYY>\<Mon>\<MM-DD>
+file_exports.py -- File portal exports into Filed Exports\<YYYY>\<Mon>\<MM-DD>
 by their INTERNAL "Date:" header, never by a filesystem timestamp.
 
 Why the internal header: the sync client rewrites LastWriteTime in bulk on re-sync, and
@@ -13,15 +13,18 @@ workbooks were actually built from.
 
 Default is DRY RUN. Pass --apply to move files.
 
-  python file_portal_exports.py "<downloads folder>"
-  python file_portal_exports.py "<downloads folder>" --apply
+  python pipeline/ingest/file_exports.py "<downloads folder>"
+  python pipeline/ingest/file_exports.py "<downloads folder>" --apply
 """
 import argparse, datetime as dt, re, shutil, sys
 from pathlib import Path
 
-import paths
+_REPO_ROOT = Path(__file__).resolve().parents[2]   # so `pipeline` imports work when run as a script
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from pipeline import paths
 BASE = paths.folder("portal_filed_exports")                  # config-driven (recon_config.json)
-LOG  = Path(__file__).resolve().parent / "logs" / "portal_filing.log"
+LOG  = paths.REPO / "logs" / "portal_filing.log"
 DATE_RE = re.compile(r"Date:\s*(\d{1,2}-[A-Za-z]{3}-\d{4}\s+\d{1,2}:\d{2}\s*[AP]M)", re.I)
 
 

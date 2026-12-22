@@ -1,6 +1,6 @@
 """Config-driven folder resolution.
 
-Every folder the pipeline reads or writes resolves from recon_config.json:
+Every folder the pipeline reads or writes resolves from config/recon_config.json:
 
     "base_dir": "sample_data/workspace",      # absolute, or relative to this repo
     "folders":  {"phone_files": "Phone File", ...}
@@ -12,8 +12,8 @@ import json
 import re
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent
-CONFIG_PATH = REPO / "recon_config.json"
+REPO = Path(__file__).resolve().parents[1]          # repo root (this file is pipeline/paths.py)
+CONFIG_PATH = REPO / "config" / "recon_config.json"
 
 DEFAULT_FOLDERS = {
     "phone_files": "Phone File",

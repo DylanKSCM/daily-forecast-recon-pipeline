@@ -25,25 +25,26 @@ A multi-store wireless retailer orders devices and accessories every day from fo
 Dealer portal exports (.xlsx, land through the day)
         |
         v
-file_portal_exports.py ........ file each export by its internal "Date:" banner
+pipeline/ingest/file_exports.py ......... file each export by its internal "Date:" banner
         |
         v
-daily_recon_updater.py ..... for each report in recon_config.json:
+pipeline/run_daily_refresh.py ........... for each report in config/recon_config.json:
    |   copy yesterday's workbook (or refresh today's in place)
-   |   refresh_portal_tabs.py ... header-mapped ETL + row filters -> Excel via COM
-   |   stale guard ............ 0 rows / missing export => STALE, never "success"
-   |   post-steps ............. stockout_tab, promo_prices, in-transit check
+   |   refresh/refresh_tabs.py .......... header-mapped ETL + row filters -> Excel via COM
+   |   stale guard ...................... 0 rows / missing export => STALE, never "success"
+   |   outputs/stockout_tab.py, outputs/promo_prices.py, in-transit check
    v
-post-pass analytics
-   |   post_refresh_analytics . transfers ("Rebalance" sheet) + HTML dashboard
-   |   acc_order_health ....... order-logic health check (read-only)
-   |   device_price_check ..... Summary FRP vs portal cost, alerts on change only
-   |   master_summary ......... all-tiers device Summary, built from copies
+post-pass outputs and checks
+   |   outputs/transfers_and_dashboard .. transfers ("Rebalance" sheet) + HTML dashboard
+   |   outputs/house_brand_gap_analysis . house-brand distribution gaps (+ order file)
+   |   outputs/device_summary ........... all-tiers device Summary, built from copies
+   |   checks/check_order_logic ......... order-logic health check (read-only)
+   |   checks/check_device_prices ....... Summary FRP vs portal cost, alerts on change only
    v
 summaries/  latest_status.txt, ALERT_<date>.txt, recon_summary_<date>.txt
 
-Scheduler: Task Scheduler (4 runs a day) -> run_recon_hidden.vbs -> updater
-           recon_watchdog.py + recon_state.py heal whatever a pass left undone
+Scheduler: Task Scheduler (4 runs a day) -> scheduler/run_daily_refresh_hidden.vbs -> pipeline/run_daily_refresh.py
+           pipeline/self_heal/watchdog.py + run_state.py heal whatever a pass left undone
 ```
 
 ## Tech stack
@@ -76,7 +77,7 @@ Needs Python 3.10+. Runs on Windows, macOS or Linux. No Excel or portal access i
 
 ```bash
 pip install openpyxl
-python demo/run_demo.py              # one export "late": shows the stale guard
+python demo/run_demo.py                    # one export "late": shows the stale guard
 python demo/run_demo.py --with-inventory   # every export present: all green
 ```
 
@@ -95,13 +96,13 @@ These parts need Windows, desktop Excel and the live portal exports and workbook
 
 | Part | Why it needs the live environment |
 |---|---|
-| Writing tabs into the `.xlsb` workbooks (`refresh_portal_tabs.refresh_portal_data`, `refresh_tab`) | Excel COM automation |
+| Writing tabs into the `.xlsb` workbooks (`pipeline/refresh/refresh_tabs.py`: `refresh_portal_data`, `refresh_tab`) | Excel COM automation |
 | Stockouts tab, promo price write-back, Product Config cost sync | Excel COM on the real workbooks |
-| All-tiers device master summary (`master_summary.py`) | Reads the three real device workbooks and lays the sheet out in Excel |
-| House-brand bulk-order file (`mp_order_file.py`) | Reads ship-to IDs from the real workbook (the gap analysis it uses *does* run in the demo) |
+| All-tiers device master summary (`pipeline/outputs/device_summary.py`) | Reads the three real device workbooks and lays the sheet out in Excel |
+| House-brand bulk-order file (`pipeline/outputs/house_brand_order_file.py`) | Reads ship-to IDs from the real workbook (the gap analysis it uses *does* run in the demo) |
 | Scheduler, watchdog process checks, orphan-Excel sweep | Windows Task Scheduler and Windows process APIs |
 
-`recon_config.json` is a synthetic example with the same structure as production. Point `base_dir` at a real workspace to use it live.
+`config/recon_config.json` is a synthetic example with the same structure as production. Point `base_dir` at a real workspace to use it live.
 
 ## Results and impact
 
@@ -113,18 +114,22 @@ These parts need Windows, desktop Excel and the live portal exports and workbook
 ## Repository layout
 
 ```
-daily_recon_updater.py   orchestrator (entry point)
-refresh_portal_tabs.py      ETL engine: header mapping, row filters, Excel COM writes
-recon_watchdog.py        self-healing rerun of unfinished reports
-recon_state.py           shared per-day completion state
-post_refresh_analytics.py, acc_order_health.py, device_price_check.py,
-stockout_tab.py, promo_prices.py, master_summary.py,
-mp_distribution_gap.py, mp_order_file.py   post-refresh steps ("mp" = the house-brand line)
-file_portal_exports.py      export filing by internal timestamp
-paths.py                 config-driven folder resolution
-recon_config.json, promo_prices.json   synthetic example configs
-run_*.bat / *.vbs, setup_scheduler.ps1   Windows scheduling wrappers
-demo/, sample_data/, assets/, docs/
+pipeline/                       the production code, grouped by task
+  run_daily_refresh.py          entry point: runs every report, then the post-pass steps
+  paths.py                      config-driven folder resolution
+  ingest/file_exports.py        file portal exports by their internal timestamp
+  refresh/refresh_tabs.py       ETL engine: header mapping, row filters, Excel COM writes
+  self_heal/watchdog.py         reruns whatever a scheduled pass left unfinished
+  self_heal/run_state.py        shared per-day completion state
+  checks/check_order_logic.py   is the ordering maths still producing sane orders?
+  checks/check_device_prices.py do device prices still match the portal cost?
+  outputs/                      transfers_and_dashboard, stockout_tab, promo_prices,
+                                device_summary, house_brand_gap_analysis, house_brand_order_file
+config/                         recon_config.json, promo_prices.json (synthetic examples)
+scheduler/                      Windows Task Scheduler setup and hidden-window launchers
+demo/                           run_demo.py: the end-to-end demo on synthetic data
+sample_data/                    synthetic CSVs and their generator
+assets/, docs/                  dashboard stylesheet, engineering handoff, screenshots
 ```
 
 `docs/HANDOFF.md` records the hardest bug in the project: an AutoFilter left in a template silently blocked Excel's `ClearContents()` under automation, which looked like data corruption for hours. It also covers how the fix was proven cell by cell against a hand-built ground truth.

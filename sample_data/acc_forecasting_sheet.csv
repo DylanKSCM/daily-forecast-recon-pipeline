@@ -1,0 +1,121 @@
+Store Name,District,Model,Type,Color,Lookupcode,Devices on Hand,21 Day Sales,30 Day Sales,7 Day Sales,Total Stock,DOH 2,X,Minimum or Mix %,Order,Vendor SKU,Vendor,Unit Cost,Product Name,Flag
+Store 001,District 1,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,25,5,7,0,8,33.6,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OK
+Store 001,District 1,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,25,8,11,0,14,36.8,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OK
+Store 001,District 1,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,25,3,4,0,20,140.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,OVERSTOCK
+Store 001,District 1,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,25,3,4,1,1,7.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,OK
+Store 001,District 1,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,25,6,9,2,2,7.0,,0.25,4,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 001,District 1,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,25,4,6,1,1,5.2,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 001,District 1,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,25,2,3,0,3,31.5,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,OK
+Store 001,District 1,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,25,6,9,0,3,10.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,RISING
+Store 001,District 1,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,25,5,7,0,0,0.0,,0.25,5,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,STOCKOUT-SELLING
+Store 001,District 1,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,25,7,10,1,20,60.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,OVERSTOCK
+Store 001,District 1,Phone C1,Charger,Black,Phone C1|Charger,25,0,0,0,1,#DIV/0!,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,DEAD
+Store 001,District 1,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,25,1,1,0,2,42.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 002,District 1,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,16,4,6,0,20,105.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OVERSTOCK
+Store 002,District 1,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,16,6,9,1,1,3.5,,0.25,5,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OK
+Store 002,District 1,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,16,0,0,0,8,#DIV/0!,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,DEAD
+Store 002,District 1,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,16,4,6,0,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,STOCKOUT-SELLING
+Store 002,District 1,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,16,4,6,1,1,5.2,,0.25,3,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 002,District 1,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,16,4,6,1,1,5.2,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 002,District 1,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,16,1,1,0,3,63.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,OVERSTOCK
+Store 002,District 1,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,16,2,3,0,3,31.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OK
+Store 002,District 1,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,16,8,11,0,0,0.0,,0.25,8,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,STOCKOUT-SELLING
+Store 002,District 1,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,16,9,13,1,3,7.0,,0.25,6,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,RISING
+Store 002,District 1,Phone C1,Charger,Black,Phone C1|Charger,16,6,9,1,0,0.0,,0.25,6,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,STOCKOUT-SELLING
+Store 002,District 1,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,16,7,10,1,2,6.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,RISING
+Store 003,District 1,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,16,1,1,0,20,420.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OVERSTOCK
+Store 003,District 1,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,16,8,11,1,0,0.0,,0.25,8,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,STOCKOUT-SELLING
+Store 003,District 1,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,16,2,3,0,1,10.5,,0.25,1,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,OK
+Store 003,District 1,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,16,3,4,0,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,STOCKOUT-SELLING
+Store 003,District 1,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,16,4,6,1,0,0.0,,0.25,4,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,STOCKOUT-SELLING
+Store 003,District 1,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,16,3,4,1,0,0.0,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,STOCKOUT-SELLING
+Store 003,District 1,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,16,6,9,2,3,10.5,,0.25,3,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,RISING
+Store 003,District 1,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,16,7,10,2,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,STOCKOUT-SELLING
+Store 003,District 1,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,16,7,10,2,8,24.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,RISING
+Store 003,District 1,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,16,6,9,1,0,0.0,,0.25,6,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,STOCKOUT-SELLING
+Store 003,District 1,Phone C1,Charger,Black,Phone C1|Charger,16,4,6,0,0,0.0,,0.25,4,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,STOCKOUT-SELLING
+Store 003,District 1,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,16,4,6,0,1,5.2,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 004,District 1,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,8,5,7,1,0,0.0,,0.25,5,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,STOCKOUT-SELLING
+Store 004,District 1,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,8,7,10,2,0,0.0,,0.25,7,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,STOCKOUT-SELLING
+Store 004,District 1,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,8,6,9,1,2,7.0,,0.25,4,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,RISING
+Store 004,District 1,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,8,2,3,0,2,21.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,OK
+Store 004,District 1,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,8,4,6,0,0,0.0,,0.25,4,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,STOCKOUT-SELLING
+Store 004,District 1,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,8,4,6,1,1,5.2,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 004,District 1,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,8,6,9,1,1,3.5,,0.25,5,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,RISING
+Store 004,District 1,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,8,2,3,0,3,31.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OK
+Store 004,District 1,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,8,2,3,0,0,0.0,,0.25,2,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,STOCKOUT-SELLING
+Store 004,District 1,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,8,10,14,2,3,6.3,,0.25,7,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,RISING
+Store 004,District 1,Phone C1,Charger,Black,Phone C1|Charger,8,5,7,0,5,21.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,RISING
+Store 004,District 1,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,8,2,3,0,1,10.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 005,District 2,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,19,8,11,2,0,0.0,,0.25,8,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,STOCKOUT-SELLING
+Store 005,District 2,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,19,4,6,0,14,73.5,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OVERSTOCK
+Store 005,District 2,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,19,5,7,0,1,4.2,,0.25,4,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,RISING
+Store 005,District 2,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,19,4,6,1,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,STOCKOUT-SELLING
+Store 005,District 2,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,19,6,9,2,3,10.5,,0.25,3,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 005,District 2,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,19,9,13,0,0,0.0,,0.25,9,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,STOCKOUT-SELLING
+Store 005,District 2,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,19,1,1,0,1,21.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,OK
+Store 005,District 2,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,19,3,4,1,1,7.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OK
+Store 005,District 2,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,19,6,9,1,8,28.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,OK
+Store 005,District 2,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,19,3,4,1,5,35.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,OK
+Store 005,District 2,Phone C1,Charger,Black,Phone C1|Charger,19,2,3,0,3,31.5,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,OK
+Store 005,District 2,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,19,2,3,0,2,21.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 006,District 2,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,11,3,4,0,0,0.0,,0.25,3,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,STOCKOUT-SELLING
+Store 006,District 2,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,11,7,10,0,0,0.0,,0.25,7,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,STOCKOUT-SELLING
+Store 006,District 2,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,11,3,4,0,2,14.0,,0.25,1,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,OK
+Store 006,District 2,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,11,1,1,0,2,42.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,OK
+Store 006,District 2,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,11,6,9,1,8,28.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 006,District 2,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,11,6,9,2,2,7.0,,0.25,4,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 006,District 2,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,11,1,1,0,2,42.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,OK
+Store 006,District 2,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,11,3,4,1,3,21.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OK
+Store 006,District 2,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,11,5,7,1,20,84.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,OVERSTOCK
+Store 006,District 2,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,11,3,4,0,0,0.0,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,STOCKOUT-SELLING
+Store 006,District 2,Phone C1,Charger,Black,Phone C1|Charger,11,1,1,0,20,420.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,OVERSTOCK
+Store 006,District 2,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,11,2,3,0,1,10.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 007,District 2,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,26,1,1,0,14,294.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OVERSTOCK
+Store 007,District 2,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,26,3,4,1,3,21.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OK
+Store 007,District 2,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,26,4,6,0,1,5.2,,0.25,3,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,OK
+Store 007,District 2,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,26,0,0,0,1,#DIV/0!,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,DEAD
+Store 007,District 2,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,26,1,1,0,20,420.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OVERSTOCK
+Store 007,District 2,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,26,8,11,1,3,7.9,,0.25,5,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 007,District 2,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,26,0,0,0,20,#DIV/0!,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,DEAD
+Store 007,District 2,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,26,5,7,0,2,8.4,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OK
+Store 007,District 2,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,26,4,6,0,20,105.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,OVERSTOCK
+Store 007,District 2,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,26,3,4,1,20,140.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,OVERSTOCK
+Store 007,District 2,Phone C1,Charger,Black,Phone C1|Charger,26,0,0,0,8,#DIV/0!,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,DEAD
+Store 007,District 2,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,26,4,6,0,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,STOCKOUT-SELLING
+Store 008,District 2,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,13,1,1,0,14,294.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OVERSTOCK
+Store 008,District 2,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,13,8,11,1,2,5.2,,0.25,6,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OK
+Store 008,District 2,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,13,3,4,0,8,56.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,OVERSTOCK
+Store 008,District 2,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,13,4,6,0,3,15.8,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,OK
+Store 008,District 2,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,13,8,11,1,20,52.5,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OVERSTOCK
+Store 008,District 2,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,13,3,4,0,3,21.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 008,District 2,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,13,3,4,0,8,56.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,OVERSTOCK
+Store 008,District 2,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,13,6,9,1,2,7.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,RISING
+Store 008,District 2,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,13,3,4,0,8,56.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,OVERSTOCK
+Store 008,District 2,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,13,10,14,2,2,4.2,,0.25,8,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,RISING
+Store 008,District 2,Phone C1,Charger,Black,Phone C1|Charger,13,2,3,0,0,0.0,,0.25,2,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,STOCKOUT-SELLING
+Store 008,District 2,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,13,1,1,0,3,63.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OVERSTOCK
+Store 009,District 3,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,26,2,3,0,0,0.0,,0.25,2,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,STOCKOUT-SELLING
+Store 009,District 3,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,26,3,4,0,8,56.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OVERSTOCK
+Store 009,District 3,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,26,1,1,0,0,0.0,,0.25,1,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,STOCKOUT-SELLING
+Store 009,District 3,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,26,3,4,0,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,STOCKOUT-SELLING
+Store 009,District 3,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,26,2,3,0,3,31.5,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 009,District 3,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,26,7,10,1,3,9.0,,0.25,4,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 009,District 3,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,26,6,9,2,0,0.0,,0.25,6,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,STOCKOUT-SELLING
+Store 009,District 3,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,26,1,1,0,3,63.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,OVERSTOCK
+Store 009,District 3,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,26,8,11,0,2,5.2,,0.25,6,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,RISING
+Store 009,District 3,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,26,3,4,1,20,140.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,OVERSTOCK
+Store 009,District 3,Phone C1,Charger,Black,Phone C1|Charger,26,3,4,0,2,14.0,,0.25,1,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,OK
+Store 009,District 3,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,26,4,6,1,2,10.5,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,OK
+Store 010,District 3,Phone A1 5G,Case + Glass Bundle,Black,Phone A1 5G|Case + Glass Bundle,20,6,9,1,2,7.0,,0.25,4,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A1 5G,OK
+Store 010,District 3,Phone A1 5G,Screen Glass,Black,Phone A1 5G|Screen Glass,20,3,4,0,5,35.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A1 5G,OK
+Store 010,District 3,Phone A1 5G,Charger,Black,Phone A1 5G|Charger,20,0,0,0,8,#DIV/0!,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A1 5G,DEAD
+Store 010,District 3,Phone A1 5G,Powerbank Standard,Black,Phone A1 5G|Powerbank Standard,20,0,0,0,0,0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A1 5G,OK
+Store 010,District 3,Phone A2 5G,Case + Glass Bundle,Black,Phone A2 5G|Case + Glass Bundle,20,2,3,0,3,31.5,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone A2 5G,OK
+Store 010,District 3,Phone A2 5G,Screen Glass,Black,Phone A2 5G|Screen Glass,20,5,7,0,2,8.4,,0.25,3,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone A2 5G,OK
+Store 010,District 3,Phone A2 5G,Charger,Black,Phone A2 5G|Charger,20,4,6,0,0,0.0,,0.25,4,ACC-CHG-B1,Vendor B,9.00,Charger for Phone A2 5G,STOCKOUT-SELLING
+Store 010,District 3,Phone A2 5G,Powerbank Standard,Black,Phone A2 5G|Powerbank Standard,20,7,10,2,1,3.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone A2 5G,RISING
+Store 010,District 3,Phone C1,Case + Glass Bundle,Black,Phone C1|Case + Glass Bundle,20,3,4,0,8,56.0,,0.25,0,ACC-CGB-A1,Vendor A,18.00,Case + Glass Bundle for Phone C1,OVERSTOCK
+Store 010,District 3,Phone C1,Screen Glass,Black,Phone C1|Screen Glass,20,6,9,2,8,28.0,,0.25,0,ACC-GLS-A1,Vendor A,6.50,Screen Glass for Phone C1,OK
+Store 010,District 3,Phone C1,Charger,Black,Phone C1|Charger,20,6,9,2,8,28.0,,0.25,0,ACC-CHG-B1,Vendor B,9.00,Charger for Phone C1,RISING
+Store 010,District 3,Phone C1,Powerbank Standard,Black,Phone C1|Powerbank Standard,20,4,6,1,0,0.0,,0.25,0,ACC-PWB-D1,Vendor D,14.00,Powerbank Standard for Phone C1,STOCKOUT-SELLING

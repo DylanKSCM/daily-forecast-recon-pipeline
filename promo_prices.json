@@ -1,0 +1,30 @@
+{
+  "_what": "Per-model promo pricing written into the device workbooks' Summary sheet (columns W Ports / X New Lines / Y Upgrades / Z FRP). SYNTHETIC: every model and price here is invented.",
+  "_how_to_update": "Edit 'models' for standing prices (FRP changes outlast any promo). Stage a future promo under 'schedule' with effective/expires dates; it overlays 'models' field by field only while it is in force.",
+  "_effective": "2026-10-02",
+  "_promo_period": "Q4 example window",
+  "_columns": {"ports": 23, "new_lines": 24, "upgrades": 25, "frp": 26},
+  "models": {
+    "Phone A1 5G":   {"ports": 0.95,   "new_lines": 29.95,  "upgrades": 99.95,  "frp": 149.95},
+    "Phone A2 5G":   {"ports": 29.95,  "new_lines": 49.95,  "upgrades": 129.95, "frp": 179.95},
+    "Phone B1 Pro":  {"ports": 499.95, "new_lines": 599.95, "upgrades": 799.95, "frp": 899.95},
+    "Phone B1e":     {"ports": 199.95, "new_lines": 299.95, "upgrades": 449.95, "frp": 499.95},
+    "Phone C1":      {"ports": 49.95,  "new_lines": 79.95,  "upgrades": 179.95, "frp": 229.95},
+    "Phone C2":      {"ports": 69.95,  "new_lines": 99.95,  "upgrades": 209.95, "frp": 259.95},
+    "Flip D1":       {"ports": 149.95, "new_lines": 199.95, "upgrades": 349.95, "frp": 399.95},
+    "Phone E1 Lite": {"ports": 0.95,   "new_lines": 19.95,  "upgrades": 89.95,  "frp": 129.95},
+    "Tablet T1":     {"frp": 199.95}
+  },
+  "schedule": [
+    {
+      "label": "Holiday promo (example)",
+      "effective": "2026-12-01",
+      "expires": "2027-01-07",
+      "source_file": "synthetic example",
+      "models": {
+        "Phone A2 5G": {"ports": 0.95, "new_lines": 19.95},
+        "Phone B1e":   {"ports": 99.95, "new_lines": 199.95}
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Data exports never belong in this repo (synthetic CSVs in /sample_data are the only exception)
+*.xlsx
+*.xlsb
+*.xlsm
+*.xls
+*.csv
+!/sample_data/*.csv
+*.msg
+*.eml
+.env*
+
+# Generated at run time
+/workspace/
+/demo_output/
+/summaries/
+/logs/
+/order_history/
+*_state.json
+__pycache__/
+*.pyc
+*.bak*
+*.pre-v2-*

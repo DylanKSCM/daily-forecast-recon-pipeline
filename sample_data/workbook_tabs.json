@@ -1,0 +1,82 @@
+{
+  "Activations (Last 30 days)": [
+    "Invoice #",
+    "Store Name",
+    "Product Name",
+    "Related SKU",
+    "Related Product",
+    "Type",
+    "Qty",
+    "Sold On",
+    "Related Cost",
+    "x",
+    "21 Days",
+    "7 Days",
+    "3 Days"
+  ],
+  "In transit POs": [
+    "Request Id",
+    "ID",
+    "Location Name",
+    "Product Category",
+    "Order Status",
+    "Vendor Name",
+    "SKU",
+    "Product Name",
+    "Device",
+    "QTY",
+    "Catalog Cost",
+    "x",
+    "Store Key"
+  ],
+  "Aged Inventory": [
+    "ID",
+    "Location Name",
+    "SKU",
+    "Product Name",
+    "Device",
+    "Model",
+    "Status",
+    "Cost",
+    "Days In Inventory",
+    "x",
+    "Aged Bucket"
+  ],
+  "Open POs (outstanding)": [
+    "Request Id",
+    "ID",
+    "Location Name",
+    "Product Category",
+    "Order Status",
+    "Vendor Name",
+    "SKU",
+    "Product Name",
+    "QTY",
+    "Catalog Cost",
+    "x",
+    "Combo"
+  ],
+  "30 Day Sales": [
+    "Invoice #",
+    "Store Name",
+    "Product Type",
+    "Vendor Name",
+    "SKU",
+    "Product Name",
+    "Quantity",
+    "Date Created",
+    "x",
+    "Combo"
+  ],
+  "Inventory On Hand (available only)": [
+    "Location",
+    "Product Category",
+    "Vendor",
+    "SKU",
+    "Product Name",
+    "Quantity",
+    "Inventory Status",
+    "x",
+    "Combo"
+  ]
+}

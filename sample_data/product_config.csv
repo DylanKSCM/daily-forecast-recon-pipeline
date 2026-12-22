@@ -1,0 +1,13 @@
+SKU,Model,Product Name,Status,Type,Cost
+PHA1-BLK,Phone A1 5G,Phone A1 5G BLK,Active,Device,149.95
+PHA2-BLK,Phone A2 5G,Phone A2 5G BLK,Active,Device,179.95
+PHB1P-SLV,Phone B1 Pro,Phone B1 Pro SLV,Active,Device,899.95
+PHB1E-WHT,Phone B1e,Phone B1e WHT,Active,Device,499.95
+PHC1-BLU,Phone C1,Phone C1 BLU,Active,Device,229.95
+PHC2-BLU,Phone C2,Phone C2 BLU,Active,Device,259.95
+FLD1-GRN,Flip D1,Flip D1 GRN,Active,Device,399.95
+FLD1-PNK,Flip D1,Flip D1 PNK,Active,Device,399.95
+PHE1-GRY,Phone E1 Lite,Phone E1 Lite GRY,Active,Device,129.95
+TBT1-GRY,Tablet T1,Tablet T1 GRY,Active,Tablet,199.95
+WTW1-BLK,Watch W1,Watch W1 BLK,Active,Watch,249.95
+HGG1-WHT,Home Gateway G1,Home Gateway G1 WHT,Active,Internet Gateway,99.95

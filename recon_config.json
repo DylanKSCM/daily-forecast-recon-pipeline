@@ -1,0 +1,1046 @@
+{
+  "_info": "Synthetic example config. Every path is relative to base_dir; every vendor, model and value is invented.",
+  "base_dir": "workspace",
+  "folders": {
+    "phone_files": "Phone File",
+    "accessory_orders": "Accessory Orders",
+    "acc_forecasting": "Accessory Orders/Acc Forecasting",
+    "portal_exports": "Portal Export Folder",
+    "portal_filed_exports": "Portal Export Folder/Filed Exports"
+  },
+  "reports": {
+    "device_tier_1": {
+      "name": "Device Forecasting Tier 1",
+      "enabled": true,
+      "template_dir": "Phone File",
+      "template_pattern": "Device Forecasting Report * Tier 1.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{4})",
+      "filename_date_format": "%m-%d-%Y",
+      "output_dir": "Phone File",
+      "output_subdir_format": "%b - %Y",
+      "output_naming": "Device Forecasting Report {date} Tier 1.xlsx",
+      "date_format": "%m-%d-%Y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Aged Inventory",
+              "portal_file_pattern": "Aged_Inventory_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3
+            },
+            {
+              "workbook_sheet": "In transit POs",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "DEVICE"
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ],
+              "post_formulas": [
+                {
+                  "column": "AE",
+                  "formula": "=T{row}"
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "Activations (Last 30 days)",
+              "portal_folder_override": "Portal Export Folder\\Filed Exports",
+              "portal_file_pattern": "Activations_Export_Last30Days ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Name",
+                  "allowed_values": [
+                    "Add a Line Activation",
+                    "Device Upgrade",
+                    "New Activation",
+                    "Ported Activation"
+                  ]
+                },
+                {
+                  "column": "Sold On",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Sold On",
+                "lookback_days": 4
+              }
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      },
+      "stockout_tab": true,
+      "promo_prices": true,
+      "transit_check": true,
+      "template_name_excludes": [
+        "Tier 1-2"
+      ]
+    },
+    "device_tier_2": {
+      "name": "Device Forecasting Tier 2",
+      "enabled": true,
+      "template_dir": "Phone File",
+      "template_pattern": "Device Forecasting Report * Tier 2.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{4})",
+      "filename_date_format": "%m-%d-%Y",
+      "output_dir": "Phone File",
+      "output_subdir_format": "%b - %Y",
+      "output_naming": "Device Forecasting Report {date} Tier 2.xlsx",
+      "date_format": "%m-%d-%Y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Aged Inventory",
+              "portal_file_pattern": "Aged_Inventory_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3
+            },
+            {
+              "workbook_sheet": "In transit POs",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "DEVICE"
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ],
+              "post_formulas": [
+                {
+                  "column": "AE",
+                  "formula": "=T{row}"
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "Activations (Last 30 days)",
+              "portal_folder_override": "Portal Export Folder\\Filed Exports",
+              "portal_file_pattern": "Activations_Export_Last30Days ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Name",
+                  "allowed_values": [
+                    "Add a Line Activation",
+                    "Device Upgrade",
+                    "New Activation",
+                    "Ported Activation"
+                  ]
+                },
+                {
+                  "column": "Sold On",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Sold On",
+                "lookback_days": 4
+              }
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      },
+      "stockout_tab": true,
+      "promo_prices": true,
+      "transit_check": true,
+      "template_name_excludes": [
+        "Tier 1-2"
+      ]
+    },
+    "device_tier_3_4_5": {
+      "name": "Device Forecasting Tier 3-4-5",
+      "enabled": true,
+      "template_dir": "Phone File",
+      "template_pattern": "Device Forecasting Report * Tier 3-4-5*.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{4})",
+      "filename_date_format": "%m-%d-%Y",
+      "output_dir": "Phone File",
+      "output_subdir_format": "%b - %Y",
+      "output_naming": "Device Forecasting Report {date} Tier 3-4-5.xlsx",
+      "date_format": "%m-%d-%Y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Aged Inventory",
+              "portal_file_pattern": "Aged_Inventory_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3
+            },
+            {
+              "workbook_sheet": "In transit POs",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "DEVICE"
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ],
+              "post_formulas": [
+                {
+                  "column": "AE",
+                  "formula": "=T{row}"
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "Activations (Last 30 days)",
+              "portal_folder_override": "Portal Export Folder\\Filed Exports",
+              "portal_file_pattern": "Activations_Export_Last30Days ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Name",
+                  "allowed_values": [
+                    "Add a Line Activation",
+                    "Device Upgrade",
+                    "New Activation",
+                    "Ported Activation"
+                  ]
+                },
+                {
+                  "column": "Sold On",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Sold On",
+                "lookback_days": 4
+              }
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      },
+      "stockout_tab": true,
+      "promo_prices": true,
+      "transit_check": true
+    },
+    "accessory_vendor_a": {
+      "name": "Accessory Forecasting Vendor A",
+      "enabled": true,
+      "template_dir": "Accessory Orders\\Acc Forecasting",
+      "template_pattern": "Acc Forecasting * Vendor A.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{2})",
+      "filename_date_format": "%m-%d-%y",
+      "output_dir": "Accessory Orders\\Acc Forecasting",
+      "output_subdir_format": "%B %y",
+      "output_naming": "Acc Forecasting {date} Vendor A.xlsx",
+      "date_format": "%m-%d-%y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Open POs (outstanding)",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Vendor Name",
+                  "excluded_values": [
+                    "Vendor E Inc."
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "30 Day Sales",
+              "portal_file_pattern": "Product_Sales_Export_Last30Days*.xlsx",
+              "portal_sheet": "Export_Data",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Type",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Date Created",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Date Created",
+                "lookback_days": 4
+              }
+            },
+            {
+              "workbook_sheet": "Inventory On Hand (available only)",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": {
+                "column": "Product Category",
+                "allowed_values": [
+                  "ACCESSORY"
+                ]
+              }
+            },
+            {
+              "workbook_sheet": "Device Inventory On Hand",
+              "tab_type": "device_inventory",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "cross_compat_map": [
+                [
+                  "Phone A1 5G",
+                  "Phone A2 5G"
+                ],
+                [
+                  "Phone C1",
+                  "Phone C2"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      }
+    },
+    "accessory_vendor_b": {
+      "name": "Accessory Forecasting Vendor B",
+      "enabled": true,
+      "template_dir": "Accessory Orders\\Acc Forecasting",
+      "template_pattern": "Acc Forecasting * Vendor B.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{2})",
+      "filename_date_format": "%m-%d-%y",
+      "output_dir": "Accessory Orders\\Acc Forecasting",
+      "output_subdir_format": "%B %y",
+      "output_naming": "Acc Forecasting {date} Vendor B.xlsx",
+      "date_format": "%m-%d-%y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Open POs (outstanding)",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Vendor Name",
+                  "excluded_values": [
+                    "Vendor E Inc."
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "30 Day Sales",
+              "portal_file_pattern": "Product_Sales_Export_Last30Days*.xlsx",
+              "portal_sheet": "Export_Data",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Type",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Date Created",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Date Created",
+                "lookback_days": 4
+              }
+            },
+            {
+              "workbook_sheet": "Inventory On Hand (available only)",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": {
+                "column": "Product Category",
+                "allowed_values": [
+                  "ACCESSORY"
+                ]
+              }
+            },
+            {
+              "workbook_sheet": "Device Inventory On Hand",
+              "tab_type": "device_inventory",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "cross_compat_map": [
+                [
+                  "Phone A1 5G",
+                  "Phone A2 5G"
+                ],
+                [
+                  "Phone C1",
+                  "Phone C2"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      }
+    },
+    "accessory_vendor_c": {
+      "name": "Accessory Forecasting Vendor C",
+      "enabled": true,
+      "template_dir": "Accessory Orders\\Acc Forecasting",
+      "template_pattern": "Acc Forecasting * Vendor C.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{2})",
+      "filename_date_format": "%m-%d-%y",
+      "output_dir": "Accessory Orders\\Acc Forecasting",
+      "output_subdir_format": "%B %y",
+      "output_naming": "Acc Forecasting {date} Vendor C.xlsx",
+      "date_format": "%m-%d-%y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Open POs (outstanding)",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Vendor Name",
+                  "excluded_values": [
+                    "Vendor E Inc."
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "30 Day Sales",
+              "portal_file_pattern": "Product_Sales_Export_Last30Days*.xlsx",
+              "portal_sheet": "Export_Data",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Type",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Date Created",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Date Created",
+                "lookback_days": 4
+              }
+            },
+            {
+              "workbook_sheet": "Inventory On Hand (available only)",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": {
+                "column": "Product Category",
+                "allowed_values": [
+                  "ACCESSORY"
+                ]
+              }
+            },
+            {
+              "workbook_sheet": "Device Inventory On Hand",
+              "tab_type": "device_inventory",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "cross_compat_map": [
+                [
+                  "Phone A1 5G",
+                  "Phone A2 5G"
+                ],
+                [
+                  "Phone C1",
+                  "Phone C2"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      }
+    },
+    "vendor_d": {
+      "name": "Accessory Forecasting Vendor D",
+      "enabled": true,
+      "template_dir": "Accessory Orders\\Acc Forecasting",
+      "template_pattern": "Acc Forecasting * Vendor D.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{2})",
+      "filename_date_format": "%m-%d-%y",
+      "output_dir": "Accessory Orders\\Acc Forecasting",
+      "output_subdir_format": "%B %y",
+      "output_naming": "Acc Forecasting {date} Vendor D.xlsx",
+      "date_format": "%m-%d-%y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Open POs (outstanding)",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                },
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor Name",
+                      "allowed_values": [
+                        "Vendor D"
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "workbook_sheet": "30 Day Sales",
+              "portal_file_pattern": "Product_Sales_Export_Last30Days*.xlsx",
+              "portal_sheet": "Export_Data",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Type",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Date Created",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                },
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor Name",
+                      "allowed_values": [
+                        "Vendor D"
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Date Created",
+                "lookback_days": 4
+              }
+            },
+            {
+              "workbook_sheet": "Inventory On Hand (available only)",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "column": "Product Category",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor",
+                      "allowed_values": [
+                        "Vendor D"
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      }
+    },
+    "house_brand_forecasting": {
+      "name": "House Brand Forecasting",
+      "enabled": true,
+      "template_dir": "Accessory Orders\\Acc Forecasting",
+      "template_pattern": "Acc Forecasting * House Brand.xlsx",
+      "filename_date_regex": "(\\d{2}-\\d{2}-\\d{2})",
+      "filename_date_format": "%m-%d-%y",
+      "output_dir": "Accessory Orders\\Acc Forecasting",
+      "output_subdir_format": "%B %y",
+      "output_naming": "Acc Forecasting {date} House Brand.xlsx",
+      "date_format": "%m-%d-%y",
+      "source_files": [
+        {
+          "name": "PLACEHOLDER - optional extra source file",
+          "path": "REPLACE\\WITH\\PATH\\TO\\SOURCE.xlsx",
+          "optional": true
+        }
+      ],
+      "update_rules": {
+        "sheet_refreshes": [],
+        "portal_refresh": {
+          "portal_folder": "Portal Export Folder",
+          "tabs": [
+            {
+              "workbook_sheet": "Open POs (outstanding)",
+              "portal_file_pattern": "PO_Product_Export ALL STORES*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor Name",
+                      "allowed_values": [
+                        "Vendor E Inc."
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "column": "Order Status",
+                  "allowed_values": [
+                    "IN_PROGRESS",
+                    "PARTIALLY_RECEIVED"
+                  ]
+                }
+              ],
+              "clear_on_genuine_empty": {
+                "min_source_rows": 20
+              }
+            },
+            {
+              "workbook_sheet": "30 Day Sales",
+              "portal_file_pattern": "Product_Sales_Export_Last30Days*.xlsx",
+              "portal_sheet": "Export_Data",
+              "portal_header_row": 2,
+              "workbook_header_row": 2,
+              "workbook_data_start": 3,
+              "row_filter": [
+                {
+                  "column": "Product Type",
+                  "allowed_values": [
+                    "ACCESSORY"
+                  ]
+                },
+                {
+                  "column": "Date Created",
+                  "min_age_days": 1,
+                  "max_age_days": 30
+                },
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor Name",
+                      "allowed_values": [
+                        "Vendor E Inc."
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "backfill_missing_days": {
+                "date_column": "Date Created",
+                "lookback_days": 4
+              }
+            },
+            {
+              "workbook_sheet": "Inventory On Hand (available only)",
+              "portal_file_pattern": "Inventory_Listing_Export*.xlsx",
+              "portal_sheet": "Export Data1",
+              "portal_header_row": 3,
+              "workbook_header_row": 3,
+              "workbook_data_start": 4,
+              "row_filter": [
+                {
+                  "any_of": [
+                    {
+                      "column": "Vendor",
+                      "allowed_values": [
+                        "Vendor E Inc."
+                      ]
+                    },
+                    {
+                      "column": "SKU",
+                      "sku_control_types": [
+                        "@breakdown"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "validation": {
+        "fail_on_error": true,
+        "sheets_to_check": [
+          {
+            "sheet": "Summary",
+            "header_row": 1,
+            "data_start_row": 2,
+            "key_column": "A",
+            "min_row_count": 1,
+            "row_count_tolerance_pct": 30,
+            "required_columns": [],
+            "control_totals": [],
+            "check_duplicates": false
+          }
+        ]
+      }
+    }
+  }
+}

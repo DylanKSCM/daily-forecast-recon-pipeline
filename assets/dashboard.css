@@ -1,0 +1,26 @@
+/* Neutral stylesheet for the Acc Ordering Daily Dashboard (portfolio copy).
+   Covers the class names post_refresh_analytics.dashboard_html() emits. */
+:root{--bg:#f6f7f9;--card:#fff;--txt:#1b1f24;--txt2:#5b6470;--line:#e3e6ea;--acc:#2f6f4f;
+      --k1:#2f6f4f;--k2:#b4532a;--k3:#6b6f76;--k4:#2d5f9a}
+[data-theme=dark]{--bg:#14171b;--card:#1d2127;--txt:#e8eaed;--txt2:#9aa3ad;--line:#2c323a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.ctr{max-width:1280px;margin:0 auto;padding:24px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.hdr h1{margin:0;font-size:1.5rem}
+.hdr p{margin:4px 0 0;color:var(--txt2);font-size:.85rem}
+.tb{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:8px;padding:6px 12px;cursor:pointer}
+.stit{font-weight:600;font-size:1.1rem;margin:22px 0 10px}
+.kg{display:grid;gap:12px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.kc{padding:14px 16px;border-top:4px solid var(--k1)}
+.kg2{border-top-color:var(--k2)}.kg3{border-top-color:var(--k3)}.kg4{border-top-color:var(--k4)}
+.kl{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--txt2)}
+.kv{font-size:1.6rem;font-weight:700;margin:4px 0}
+.ks{font-size:.78rem;color:var(--txt2)}
+.tw{overflow:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th{position:sticky;top:0;background:var(--card);text-align:left;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+td.nc{font-weight:600}
+td.ar{text-align:right;font-variant-numeric:tabular-nums}

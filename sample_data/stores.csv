@@ -1,0 +1,11 @@
+store_id,store_name,district,sub_market,market,region,tier,ship_to_uid
+1,Store 001,District 1,Sub Market 1,Market North,Region 1,Tier 1,900001
+2,Store 002,District 1,Sub Market 1,Market North,Region 1,Tier 1,900002
+3,Store 003,District 1,Sub Market 1,Market North,Region 1,Tier 1,900003
+4,Store 004,District 1,Sub Market 1,Market North,Region 1,Tier 1,900004
+5,Store 005,District 2,Sub Market 1,Market North,Region 1,Tier 1,900005
+6,Store 006,District 2,Sub Market 1,Market North,Region 1,Tier 2,900006
+7,Store 007,District 2,Sub Market 2,Market South,Region 1,Tier 2,900007
+8,Store 008,District 2,Sub Market 2,Market South,Region 1,Tier 2,900008
+9,Store 009,District 3,Sub Market 2,Market South,Region 1,Tier 3,900009
+10,Store 010,District 3,Sub Market 2,Market South,Region 1,Tier 3,900010

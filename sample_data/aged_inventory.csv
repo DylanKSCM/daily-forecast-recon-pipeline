@@ -1,0 +1,341 @@
+ID,Location Name,SKU,Product Name,Device,Model,Status,Cost,Serial,Days In Inventory
+1,Store 001,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000001,29
+1,Store 001,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000002,59
+1,Store 001,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000003,108
+1,Store 001,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000004,21
+1,Store 001,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000005,108
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000006,1
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000007,118
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000008,36
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000009,51
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000010,39
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000011,5
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000012,58
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000013,40
+1,Store 001,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000014,31
+1,Store 001,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000015,49
+1,Store 001,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000016,61
+1,Store 001,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000017,64
+1,Store 001,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000018,48
+1,Store 001,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000019,52
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000020,7
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000021,67
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000022,84
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000023,31
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000024,21
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000025,4
+1,Store 001,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000026,68
+1,Store 001,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000027,42
+1,Store 001,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000028,116
+1,Store 001,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000029,78
+1,Store 001,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000030,14
+1,Store 001,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000031,100
+1,Store 001,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000032,85
+1,Store 001,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Reserved,129.95,SYN-SER-000033,22
+1,Store 001,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000034,21
+1,Store 001,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000035,109
+1,Store 001,WTW1-BLK,Watch W1 BLK,Watch W1,Watch W1,Reserved,249.95,SYN-SER-000036,11
+1,Store 001,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000037,54
+1,Store 001,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000038,18
+1,Store 001,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000039,66
+1,Store 001,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000040,23
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000041,6
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000042,93
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000043,19
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000044,34
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000045,108
+2,Store 002,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000046,56
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000047,102
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000048,26
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000049,26
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000050,89
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000051,56
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000052,20
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000053,11
+2,Store 002,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000054,106
+2,Store 002,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000055,97
+2,Store 002,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000056,82
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000057,50
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000058,82
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000059,22
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000060,117
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000061,4
+2,Store 002,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000062,27
+2,Store 002,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000063,93
+2,Store 002,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000064,50
+2,Store 002,FLD1-GRN,Flip D1 GRN,Flip D1,Flip D1,Available,399.95,SYN-SER-000065,75
+2,Store 002,FLD1-GRN,Flip D1 GRN,Flip D1,Flip D1,Available,399.95,SYN-SER-000066,112
+2,Store 002,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000067,28
+2,Store 002,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000068,98
+2,Store 002,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000069,118
+2,Store 002,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000070,47
+2,Store 002,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000071,114
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000072,95
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000073,47
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000074,23
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000075,37
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000076,49
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000077,63
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000078,24
+3,Store 003,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000079,62
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000080,37
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000081,55
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000082,4
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000083,114
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000084,40
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Reserved,179.95,SYN-SER-000085,109
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000086,37
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000087,96
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000088,4
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000089,73
+3,Store 003,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000090,46
+3,Store 003,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000091,42
+3,Store 003,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000092,117
+3,Store 003,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Reserved,899.95,SYN-SER-000093,58
+3,Store 003,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000094,91
+3,Store 003,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000095,14
+3,Store 003,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000096,0
+3,Store 003,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000097,30
+3,Store 003,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000098,100
+3,Store 003,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000099,33
+3,Store 003,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000100,3
+3,Store 003,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000101,106
+3,Store 003,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000102,115
+3,Store 003,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000103,42
+3,Store 003,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000104,118
+3,Store 003,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000105,8
+3,Store 003,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000106,1
+3,Store 003,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000107,14
+3,Store 003,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000108,116
+3,Store 003,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000109,91
+3,Store 003,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000110,8
+4,Store 004,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000111,45
+4,Store 004,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000112,44
+4,Store 004,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000113,31
+4,Store 004,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000114,81
+4,Store 004,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000115,8
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000116,44
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000117,109
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000118,109
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000119,103
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000120,83
+4,Store 004,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000121,70
+4,Store 004,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000122,105
+4,Store 004,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000123,7
+4,Store 004,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000124,77
+4,Store 004,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000125,112
+4,Store 004,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000126,38
+4,Store 004,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000127,29
+4,Store 004,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000128,48
+4,Store 004,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000129,96
+4,Store 004,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000130,109
+4,Store 004,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000131,53
+4,Store 004,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000132,114
+4,Store 004,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000133,18
+4,Store 004,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000134,33
+4,Store 004,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000135,42
+4,Store 004,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000136,77
+4,Store 004,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000137,93
+4,Store 004,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000138,46
+4,Store 004,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000139,117
+4,Store 004,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000140,103
+4,Store 004,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000141,34
+5,Store 005,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000142,55
+5,Store 005,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000143,66
+5,Store 005,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000144,53
+5,Store 005,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000145,33
+5,Store 005,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Reserved,149.95,SYN-SER-000146,44
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000147,47
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000148,46
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Reserved,179.95,SYN-SER-000149,74
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000150,20
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000151,49
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000152,69
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000153,82
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000154,26
+5,Store 005,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000155,59
+5,Store 005,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000156,10
+5,Store 005,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000157,28
+5,Store 005,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000158,62
+5,Store 005,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000159,57
+5,Store 005,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000160,86
+5,Store 005,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000161,71
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000162,83
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000163,68
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Reserved,229.95,SYN-SER-000164,94
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000165,89
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000166,66
+5,Store 005,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000167,8
+5,Store 005,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000168,83
+5,Store 005,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000169,116
+5,Store 005,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000170,40
+5,Store 005,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000171,29
+5,Store 005,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000172,105
+5,Store 005,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000173,35
+5,Store 005,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000174,97
+6,Store 006,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000175,93
+6,Store 006,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000176,97
+6,Store 006,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000177,56
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000178,63
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000179,88
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000180,49
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000181,9
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000182,18
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000183,114
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000184,23
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000185,34
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000186,16
+6,Store 006,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000187,42
+6,Store 006,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Reserved,899.95,SYN-SER-000188,20
+6,Store 006,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000189,114
+6,Store 006,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000190,97
+6,Store 006,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000191,86
+6,Store 006,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000192,106
+6,Store 006,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000193,66
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000194,32
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000195,75
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000196,98
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000197,62
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000198,69
+6,Store 006,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000199,82
+6,Store 006,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000200,43
+6,Store 006,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000201,1
+6,Store 006,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000202,46
+6,Store 006,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000203,24
+6,Store 006,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000204,89
+6,Store 006,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000205,90
+6,Store 006,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000206,81
+6,Store 006,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000207,7
+6,Store 006,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000208,63
+6,Store 006,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000209,24
+6,Store 006,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000210,33
+6,Store 006,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000211,112
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000212,62
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000213,66
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000214,25
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000215,35
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Reserved,149.95,SYN-SER-000216,25
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000217,9
+7,Store 007,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000218,56
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000219,78
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000220,98
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000221,43
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Reserved,179.95,SYN-SER-000222,67
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Reserved,179.95,SYN-SER-000223,104
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000224,64
+7,Store 007,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000225,102
+7,Store 007,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000226,45
+7,Store 007,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000227,11
+7,Store 007,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000228,110
+7,Store 007,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000229,114
+7,Store 007,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000230,78
+7,Store 007,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000231,94
+7,Store 007,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000232,24
+7,Store 007,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000233,11
+7,Store 007,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000234,111
+7,Store 007,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000235,15
+7,Store 007,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000236,40
+7,Store 007,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000237,15
+7,Store 007,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000238,26
+7,Store 007,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000239,65
+7,Store 007,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000240,51
+7,Store 007,WTW1-BLK,Watch W1 BLK,Watch W1,Watch W1,Available,249.95,SYN-SER-000241,100
+7,Store 007,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000242,61
+7,Store 007,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000243,59
+7,Store 007,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000244,28
+7,Store 007,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000245,96
+8,Store 008,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000246,120
+8,Store 008,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000247,70
+8,Store 008,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000248,62
+8,Store 008,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000249,28
+8,Store 008,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000250,57
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000251,110
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000252,37
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000253,5
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000254,53
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000255,66
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000256,119
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000257,26
+8,Store 008,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000258,38
+8,Store 008,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000259,73
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000260,26
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000261,12
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000262,89
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000263,42
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000264,36
+8,Store 008,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000265,116
+8,Store 008,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000266,100
+8,Store 008,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000267,68
+8,Store 008,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000268,21
+8,Store 008,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000269,17
+8,Store 008,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000270,19
+8,Store 008,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Reserved,399.95,SYN-SER-000271,92
+8,Store 008,FLD1-PNK,Flip D1 PNK,Flip D1,Flip D1,Available,399.95,SYN-SER-000272,81
+8,Store 008,TBT1-GRY,Tablet T1 GRY,Tablet T1,Tablet T1,Available,199.95,SYN-SER-000273,8
+8,Store 008,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000274,113
+8,Store 008,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000275,23
+8,Store 008,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000276,104
+8,Store 008,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000277,43
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000278,115
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000279,78
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000280,22
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000281,9
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Reserved,149.95,SYN-SER-000282,91
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000283,69
+9,Store 009,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000284,50
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000285,39
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000286,41
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000287,104
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000288,28
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000289,108
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000290,57
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000291,105
+9,Store 009,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000292,111
+9,Store 009,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000293,57
+9,Store 009,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000294,89
+9,Store 009,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000295,66
+9,Store 009,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000296,119
+9,Store 009,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000297,119
+9,Store 009,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000298,91
+9,Store 009,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000299,78
+9,Store 009,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000300,21
+9,Store 009,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000301,64
+9,Store 009,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000302,26
+9,Store 009,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000303,0
+9,Store 009,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000304,14
+9,Store 009,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000305,16
+10,Store 010,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000306,47
+10,Store 010,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000307,111
+10,Store 010,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000308,71
+10,Store 010,PHA1-BLK,Phone A1 5G BLK,Phone A1 5G,Phone A1 5G,Available,149.95,SYN-SER-000309,101
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000310,34
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000311,44
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000312,115
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000313,115
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000314,93
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000315,79
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000316,94
+10,Store 010,PHA2-BLK,Phone A2 5G BLK,Phone A2 5G,Phone A2 5G,Available,179.95,SYN-SER-000317,21
+10,Store 010,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000318,69
+10,Store 010,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000319,5
+10,Store 010,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000320,24
+10,Store 010,PHB1P-SLV,Phone B1 Pro SLV,Phone B1 Pro,Phone B1 Pro,Available,899.95,SYN-SER-000321,11
+10,Store 010,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000322,71
+10,Store 010,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000323,1
+10,Store 010,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000324,57
+10,Store 010,PHB1E-WHT,Phone B1e WHT,Phone B1e,Phone B1e,Available,499.95,SYN-SER-000325,110
+10,Store 010,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000326,40
+10,Store 010,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000327,97
+10,Store 010,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000328,41
+10,Store 010,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000329,14
+10,Store 010,PHC1-BLU,Phone C1 BLU,Phone C1,Phone C1,Available,229.95,SYN-SER-000330,102
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000331,99
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000332,84
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000333,14
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000334,30
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000335,71
+10,Store 010,PHC2-BLU,Phone C2 BLU,Phone C2,Phone C2,Available,259.95,SYN-SER-000336,90
+10,Store 010,PHE1-GRY,Phone E1 Lite GRY,Phone E1 Lite,Phone E1 Lite,Available,129.95,SYN-SER-000337,88
+10,Store 010,WTW1-BLK,Watch W1 BLK,Watch W1,Watch W1,Reserved,249.95,SYN-SER-000338,94
+10,Store 010,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Available,99.95,SYN-SER-000339,64
+10,Store 010,HGG1-WHT,Home Gateway G1 WHT,Home Gateway G1,Home Gateway G1,Reserved,99.95,SYN-SER-000340,6

@@ -43,7 +43,7 @@ post-pass outputs and checks
    v
 summaries/  latest_status.txt, ALERT_<date>.txt, recon_summary_<date>.txt
 
-Scheduler: Task Scheduler (4 runs a day) -> scheduler/run_daily_refresh_hidden.vbs -> pipeline/run_daily_refresh.py
+Scheduler: Task Scheduler (4 runs a day) -> windows-task-runner -> pipeline/run_daily_refresh.py
            pipeline/self_heal/watchdog.py + run_state.py heal whatever a pass left undone
 ```
 
@@ -51,7 +51,7 @@ Scheduler: Task Scheduler (4 runs a day) -> scheduler/run_daily_refresh_hidden.v
 
 - **Python 3** with openpyxl (streaming reads of the exports), pywin32 (Excel COM for .xlsb workbooks) and pyxlsb (fast read-only checks)
 - **Excel desktop** automated headless, with process tracking so a crashed run never leaves a zombie Excel holding file locks
-- **Windows Task Scheduler**, VBScript and PowerShell for hidden, scheduled, self-healing runs
+- **Windows Task Scheduler** and PowerShell for scheduled, self-healing runs, started through [windows-task-runner](https://github.com/DylanKSCM/windows-task-runner) so there is no console window to close by accident
 - **JSON config** for every report, tab, filter and folder, so no paths or business rules are hardcoded
 - **HTML/CSS** single-file dashboard
 
@@ -90,6 +90,18 @@ The demo builds a throwaway `workspace/` from `sample_data/*.csv` (10 fake store
 
 To regenerate the sample data: `python sample_data/generate_sample_data.py` (seeded, so the output is identical every time).
 
+### Scheduling it without a console window
+
+`scheduler/setup_scheduler.ps1` registers a task that starts Python directly, which opens a console window. To avoid that, download [windows-task-runner](https://github.com/DylanKSCM/windows-task-runner) and set the task's action to:
+
+| Field | Value |
+|---|---|
+| Program | `C:\path\to\pythonw.exe` |
+| Arguments | `-I "C:\path\to\run_no_window.py" --no-tree-kill --log "logs\scheduled_run_{stamp}.log" --latest "logs\scheduled_run_latest.txt" -- "C:\path\to\python.exe" -u "pipeline\run_daily_refresh.py"` |
+| Start in | the folder of this repo |
+
+`--no-tree-kill` lets a refresh that runs past the task's time limit finish instead of being cut off while Excel is writing. The trade-off is that stopping the task does not stop the refresh.
+
 ### Shown but not runnable here
 
 These parts need Windows, desktop Excel and the live portal exports and workbooks, so they are included to read but do not run from a fresh clone:
@@ -126,7 +138,7 @@ pipeline/                       the production code, grouped by task
   outputs/                      transfers_and_dashboard, stockout_tab, promo_prices,
                                 device_summary, house_brand_gap_analysis, house_brand_order_file
 config/                         recon_config.json, promo_prices.json (synthetic examples)
-scheduler/                      Windows Task Scheduler setup and hidden-window launchers
+scheduler/                      Windows Task Scheduler setup and a double-click .bat
 demo/                           run_demo.py: the end-to-end demo on synthetic data
 sample_data/                    synthetic CSVs and their generator
 assets/, docs/                  dashboard stylesheet, engineering handoff, screenshots

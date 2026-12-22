@@ -12,7 +12,7 @@ workbooks, which is the actual business cost.
 ROOT CAUSE (found 2026-09-09): the task executed python.exe directly under
 LogonType=InteractiveToken, which puts a visible console window on the desktop.
 Closing it sends CTRL_CLOSE_EVENT and the process exits 0xC000013A. Both tasks
-now launch through a hidden VBS wrapper, so there is no window to close.
+now launch through a no-window launcher, so there is no window to close.
 
 This wrapper is still worth keeping. It does not depend on knowing the cause -
 it makes ANY interrupted pass survivable:

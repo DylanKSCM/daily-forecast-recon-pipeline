@@ -13,7 +13,7 @@ WHY (2026-09-10 / 09-11)
 * No freshness: Portal re-exports land ~4:00-4:30 PM and the 17:00 pass is the
   authoritative one, so a report refreshed at 15:35 counted as done while already
   stale (observed 09-09).
-* Hung passes: Task Scheduler kills the wscript wrapper at its time limit, but
+* Hung passes: Task Scheduler kills the launcher at its time limit, but
   the cmd/python pair can survive as orphans. An in-flight check that trusted any
   live process would make every later pass stand down forever.
 
